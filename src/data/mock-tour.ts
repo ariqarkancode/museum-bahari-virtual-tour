@@ -38,8 +38,19 @@ const COLLECTION_RECORDS: ReadonlyArray<{
    * checked by hand for COL-14 (S03) rather than enforced at the type
    * level, to keep this POC's footprint minimal. */
   primarySceneId?: string;
+  /** QR/deep-link landing scene for a non-canonical collection — see
+   * `Collection.deepLinkSceneId`'s own doc comment. Same "must name a
+   * scene where this collection genuinely has a placement row below"
+   * rule as `primarySceneId`. `undefined` for every record except where
+   * an extra (non-canonical) QR was explicitly requested. */
+  deepLinkSceneId?: string;
 }> = [
-  { id: "COL-01", title: "Perahu Layar Kuning", filename: "IMG_20260806_114215.jpg.jpeg", primarySceneId: "S01" },
+  // primarySceneId removed (audit pass): S01 has zero physical collection
+  // objects — the old S01 placement was on a wall/electrical panel, not a
+  // boat — so this record is now unplaced/inactive rather than pointing
+  // the canonical QR set at a nonexistent object. Record kept (not
+  // deleted) as a historical entry, same handling as COL-56/58/59/etc.
+  { id: "COL-01", title: "Perahu Layar Kuning", filename: "IMG_20260806_114215.jpg.jpeg" },
   {
     id: "COL-02",
     title: "Perahu Biru Panjang",
@@ -54,7 +65,13 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-05", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114420.jpg.jpeg", primarySceneId: "S05" },
   { id: "COL-06", title: "Perahu Kayu Cokelat", filename: "IMG_20260806_114430.jpg.jpeg", primarySceneId: "S06" },
   { id: "COL-07", title: "Perahu Hijau", filename: "IMG_20260806_114455.jpg.jpeg", primarySceneId: "S08" },
-  { id: "COL-08", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114504.jpg.jpeg", primarySceneId: "S06" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-26's old record — confirmed via cross-scene visual comparison to
+  // actually depict this collection's physical object (the ship-in-bottle
+  // display at S06), not COL-26's own object. The filename this record
+  // previously held (114504) was reassigned to COL-23, which it actually
+  // depicts.
+  { id: "COL-08", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114840.jpg.jpeg", primarySceneId: "S06" },
   {
     id: "COL-09",
     title: "Perahu Layar Cokelat",
@@ -65,7 +82,15 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     primarySceneId: "S07",
   },
   { id: "COL-10", title: "Perahu Layar Kuning Cerah", filename: "IMG_20260806_114531.jpg.jpeg", primarySceneId: "S07" },
-  { id: "COL-11", title: "Perahu Layar Putih Merah", filename: "IMG_20260806_114546.jpg.jpeg", primarySceneId: "S08" },
+  // Media reassignment (audit pass): this record's original filename
+  // (114546) was confirmed to actually depict COL-18's physical object
+  // (the twin-mast white schooner at S15), not this one — reassigned
+  // there. No confirmed-correct photo exists yet for COL-11's own object
+  // (the woven-basket-hull jung with a single white sail on a blue
+  // pedestal at S08), so this falls back to the shared placeholder rather
+  // than keep showing the wrong photo. Needs a real replacement photo of
+  // this object before QR is safe to print.
+  { id: "COL-11", title: "Perahu Layar Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg", primarySceneId: "S08" },
   { id: "COL-12", title: "Perahu Biru Merah", filename: "IMG_20260806_114605.jpg.jpeg" },
   { id: "COL-13", title: "Perahu Merah Biru", filename: "IMG_20260806_114614.jpg.jpeg" },
   {
@@ -91,19 +116,47 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   {
     id: "COL-17",
     title: "Perahu Layar Warna-warni",
-    filename: "IMG_20260806_114659.jpg.jpeg",
+    // Media reassignment (audit pass): this record's original filename
+    // (114659) was confirmed to actually depict COL-20's physical object,
+    // not this one — reassigned there. No confirmed-correct photo exists
+    // yet for COL-17's own object (the yellow multi-flag boat under
+    // "Pantangan Makan Ikan Moa"), so this falls back to the shared
+    // placeholder rather than keep showing the wrong photo. Needs a real
+    // replacement photo of this object before QR is safe to print.
+    filename: "IMG_20260806_114929.jpg.jpeg",
     // S14 is COL-17's ORIGINAL placement (via its F67 correction); its S15
     // row was added later purely via cross-scene audit — see the "second
     // placement for COL-17" comment on that row below.
     primarySceneId: "S14",
   },
-  { id: "COL-18", title: "Perahu Layar Putih Panjang", filename: "IMG_20260806_114713.jpg.jpeg", primarySceneId: "S15" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-11's old record — confirmed via direct visual comparison to
+  // actually depict this collection's physical object (the twin-mast
+  // white schooner with blue-striped waterline, dark bench, S15), not
+  // COL-11's own object.
+  { id: "COL-18", title: "Perahu Layar Putih Panjang", filename: "IMG_20260806_114546.jpg.jpeg", primarySceneId: "S15" },
   { id: "COL-19", title: "Kapal Miniatur Cokelat", filename: "IMG_20260806_114725.jpg.jpeg", primarySceneId: "S15" },
-  { id: "COL-20", title: "Perahu Merah", filename: "IMG_20260806_114740.jpg.jpeg", primarySceneId: "S23" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-17's old record — confirmed via cross-scene visual comparison to
+  // actually depict this collection's physical object (the teal/red
+  // dragon-prow canoe on the floor at S23), not COL-17's own boat. The
+  // filename this record previously held (114740) was reassigned to
+  // COL-39, which it actually depicts.
+  { id: "COL-20", title: "Perahu Merah", filename: "IMG_20260806_114659.jpg.jpeg", primarySceneId: "S23" },
   { id: "COL-21", title: "Perahu Merah Putih", filename: "IMG_20260806_114746.jpg.jpeg", primarySceneId: "S11" },
   { id: "COL-22", title: "Perahu Cokelat Rangka", filename: "IMG_20260806_114752.jpg.jpeg", primarySceneId: "S11" },
-  { id: "COL-23", title: "Perahu Kuning Panjang", filename: "IMG_20260806_114758.jpg.jpeg", primarySceneId: "S10" },
-  { id: "COL-24", title: "Kapal Layar Putih", filename: "IMG_20260806_114828.jpg.jpeg" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-08's old record — confirmed via cross-scene visual comparison to
+  // actually depict this collection's physical object (the curved brown
+  // boat under the "Ikan Duyung dan Burung Tahoko" poster at S10), not
+  // COL-08's own object.
+  { id: "COL-23", title: "Perahu Kuning Panjang", filename: "IMG_20260806_114504.jpg.jpeg", primarySceneId: "S10" },
+  // Media reassignment (audit pass): filename below reassigned to COL-45,
+  // which it actually depicts (the cross-shaped-sail galleon in a glass
+  // case at S31). COL-24 has no placement in any scene (unreachable in
+  // the tour, not in the QR canonical set), so falling back to the shared
+  // placeholder here has no live impact.
+  { id: "COL-24", title: "Kapal Layar Putih", filename: "IMG_20260806_114929.jpg.jpeg" },
   {
     id: "COL-25",
     title: "Kapal Layar Salib",
@@ -116,7 +169,14 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   {
     id: "COL-26",
     title: "Perahu Dayung Hitam",
-    filename: "IMG_20260806_114840.jpg.jpeg",
+    // Media reassignment (audit pass): this record's original filename
+    // (114840) was confirmed to actually depict COL-08's physical object
+    // (the ship-in-bottle at S06), not this one — reassigned there. No
+    // confirmed-correct photo exists yet for COL-26's own object (the
+    // small yellow decorated boat seen across S18/S19/S20), so this falls
+    // back to the shared placeholder rather than keep showing the wrong
+    // photo. Needs a real replacement photo of this object.
+    filename: "IMG_20260806_114929.jpg.jpeg",
     // S19 is COL-26's ORIGINAL placement; its S18/S20 rows were added
     // later purely via cross-scene audit — see their own "second"/"third
     // placement for COL-26" comments below.
@@ -156,7 +216,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // COL-37/38/39: 3 new S28 objects, same situation as COL-29..36 above.
   { id: "COL-37", title: "Perahu Hias Bendera Kertas", filename: "IMG_20260806_114929.jpg.jpeg" },
   { id: "COL-38", title: "Kapal Layar Emas Besar", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-39", title: "Perahu Atap Merah", filename: "IMG_20260806_114929.jpg.jpeg" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-20's old record — confirmed via cross-scene visual comparison to
+  // actually depict this collection's physical object (the red-roofed
+  // boat on the dark bench at S28), not COL-20's own object.
+  { id: "COL-39", title: "Perahu Atap Merah", filename: "IMG_20260806_114740.jpg.jpeg" },
   // COL-40/41: 2 new S29 objects, same situation as COL-29..39 above.
   { id: "COL-40", title: "Perahu Cokelat Danau Laut Tador", filename: "IMG_20260806_114929.jpg.jpeg" },
   { id: "COL-41", title: "Miniatur Perahu Vitrin", filename: "IMG_20260806_114929.jpg.jpeg" },
@@ -165,10 +229,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-43", title: "Rangka Perahu Cadik", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-44/45: 2 new S31 objects, same situation as COL-29..43 above.
   { id: "COL-44", title: "Perahu Kuning Beungong Meulu", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-45", title: "Kapal Layar Emas Vitrin", filename: "IMG_20260806_114929.jpg.jpeg" },
+  // Media reassignment (audit pass): filename below reassigned from
+  // COL-24's old record — confirmed via cross-scene visual comparison to
+  // actually depict this collection's physical object (the cross-shaped-
+  // sail galleon in a glass case at S31), not COL-24's object.
+  { id: "COL-45", title: "Kapal Layar Emas Vitrin", filename: "IMG_20260806_114828.jpg.jpeg" },
   // COL-46/47: 2 new S03 objects, same situation as COL-29..45 above.
-  { id: "COL-46", title: "Perahu Anyaman Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-47", title: "Perahu Anyaman Cokelat", filename: "IMG_20260806_114929.jpg.jpeg" },
+  // deepLinkSceneId set (audit pass, client request): both have a genuine
+  // S03 placement row below but no primarySceneId, so their `/c/[id]` deep
+  // link was falling back to the tour's default room instead of landing on
+  // their actual hotspot. This makes the deep link work WITHOUT adding
+  // either to the canonical 30-QR set (generate-qr.ts only reads
+  // primarySceneId, untouched here).
+  { id: "COL-46", title: "Perahu Anyaman Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg", deepLinkSceneId: "S03" },
+  { id: "COL-47", title: "Perahu Anyaman Cokelat", filename: "IMG_20260806_114929.jpg.jpeg", deepLinkSceneId: "S03" },
   // COL-48: 1 new S02 object, same situation as COL-29..47 above.
   { id: "COL-48", title: "Perahu Hitam Ramping", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-49: 1 more new S02 object, same situation as COL-29..48 above.
@@ -326,7 +400,7 @@ const COLLECTION_RECORDS: ReadonlyArray<{
 ];
 
 export const collections: Collection[] = COLLECTION_RECORDS.map(
-  ({ id, title, filename, shortDescription, primarySceneId }) => {
+  ({ id, title, filename, shortDescription, primarySceneId, deepLinkSceneId }) => {
     const path = `/collections/${filename}`;
     return {
       id,
@@ -346,6 +420,11 @@ export const collections: Collection[] = COLLECTION_RECORDS.map(
       // primarySceneId: passed through only for COL-14 (QR POC) — see its
       // own doc comment on `Collection` for what this does and doesn't mean.
       primarySceneId,
+      // deepLinkSceneId: passed through only for non-canonical collections
+      // that still need a working `/c/[collectionId]` deep link — see
+      // `Collection.deepLinkSceneId`'s own doc comment. Never affects
+      // generate-qr.ts's canonical count, which only reads primarySceneId.
+      deepLinkSceneId,
     };
   },
 );
@@ -879,7 +958,14 @@ function buildSequentialRooms(filenames: readonly string[]): TourRoom[] {
  * without touching `buildSequentialRooms` or the navigation graph at all.
  */
 const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
-  { sceneId: "S01", collectionId: "COL-01", yaw: 90, pitch: -8 },
+  // COL-01's placement removed (audit pass): the marker landed on a wall/
+  // electrical panel in S01, not any physical object — confirmed via a
+  // live 360° scan finding zero physical collection objects in S01's own
+  // panorama. Client separately confirmed the three boat hotspots visible
+  // in that area belong to other, already-correct collections, untouched
+  // here. COL-01's `COLLECTION_RECORDS` entry is left in place (not
+  // deleted) and its `primarySceneId` removed below, so it drops out of
+  // the canonical QR set rather than pointing at a nonexistent object.
   // F64 correction: the original F4-era placement (yaw 270/pitch -8) was
   // never actually on a boat — a live re-check showed it sitting squarely
   // on the room's AC/heater unit. Client flagged this directly (pointed at
@@ -1154,6 +1240,16 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // placement in any scene, so it's now unreachable in the tour — left in
   // `COLLECTION_RECORDS` rather than deleted, since removing the record
   // itself wasn't asked for.
+  //
+  // Placement restored (audit pass): re-scanned S08 and found the actual
+  // cream/tan-sailed small boat this collection was always meant to mark —
+  // on its own dark pedestal, between `COL-09`'s golden ship and the wall
+  // poster, distinct from `COL-57`'s blue-striped-hull boat further down
+  // the hall. Solved via `mouseEventToCoords` clicked directly on the
+  // hull, verified against a cropped/zoomed screenshot showing the marker
+  // on the object itself, not floating in the gap that caused the
+  // original removal above.
+  { sceneId: "S08", collectionId: "COL-56", yaw: 133.56, pitch: -6.33 },
   // Client pointed at 1 more view in S08 — a small wooden sailboat model
   // (cream/tan sail, blue-striped hull) on its own tall white cube
   // pedestal, next to a floor-standing AC unit and in front of a barred
@@ -1170,7 +1266,18 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // rendered on the hull itself. Same situation as COL-29..56 (no unused
   // original id left) — added COL-57 as a new record rather than reusing
   // an already-used id.
-  { sceneId: "S08", collectionId: "COL-57", yaw: -121.63, pitch: -6.19 },
+  //
+  // Confirmed duplicate (audit pass): this "blue-striped-hull boat" is the
+  // same physical object as `COL-10` (S07's "Perahu Layar Kuning Cerah") —
+  // verified live via DOM hotspot position cross-check between S07 and
+  // S08, same hull shape/color/pedestal context. Placement migrated to
+  // `COL-10` below at a freshly recalibrated yaw/pitch (clicked directly
+  // on the hull, not reused from this row's old values). `COL-57`'s
+  // placement row removed; its `COLLECTION_RECORDS` entry is left in
+  // place (not deleted), same handling as every other retired-placement
+  // case in this file (COL-56/58/59/60/61/etc.) — it now has no placement
+  // in any scene.
+  { sceneId: "S08", collectionId: "COL-10", yaw: -115.38, pitch: -10.53 },
   // Client pointed at 1 view in S10 — a small wooden boat model on its own
   // dark pedestal, in front of the "Legenda Ikan Duyung dan Burung Tahoko"
   // wall poster next to a barred window. Required a scan of S10 beyond the
@@ -1209,7 +1316,14 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // down the hall (found at yaw ~-62, same method). Reused two existing
   // unused Collection ids (COL-21/COL-22) rather than inventing new
   // records, per the established rule.
-  { sceneId: "S11", collectionId: "COL-21", yaw: 144.19, pitch: -18.61 },
+  // Placement recalibration (audit pass): the original yaw/pitch above sat
+  // in the gap between the two boats sharing this blue pedestal, on
+  // neither hull — confirmed live via a click-to-badge probe showing the
+  // marker centered on open space, with a woven-hull jung to its left and
+  // a colorful red/green/yellow boat to its right. Re-solved on the
+  // colorful boat's hull (the one visually matching "Perahu Merah Putih"),
+  // clicked directly on its body via `mouseEventToCoords`.
+  { sceneId: "S11", collectionId: "COL-21", yaw: 154.73, pitch: -18.87 },
   { sceneId: "S11", collectionId: "COL-22", yaw: -62.52, pitch: -23.72 },
   // F66: client pointed at 2 views in S12 — same reusable pattern. One
   // object (a large wooden ship on a blue pedestal) was already visible in
@@ -1361,7 +1475,13 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // place after re-scanning). Reused three existing unused Collection ids
   // (COL-25/26/27) rather than inventing new records, per the established
   // rule.
-  { sceneId: "S19", collectionId: "COL-25", yaw: 153.21, pitch: -18.99 },
+  // Placement recalibration (audit pass): the original yaw/pitch above sat
+  // near the boat's stern tip, overlapping the Next/Previous button chrome
+  // — the object itself (a long blue-hulled boat with red trim) was
+  // already the correct one, just imprecisely pinned. Re-solved on the
+  // hull's mid-body, clicked directly via `mouseEventToCoords`, clear of
+  // the UI overlay.
+  { sceneId: "S19", collectionId: "COL-25", yaw: 143.6, pitch: -22.11 },
   { sceneId: "S19", collectionId: "COL-26", yaw: 176.33, pitch: -9.08 },
   { sceneId: "S19", collectionId: "COL-27", yaw: -81.59, pitch: -16.8 },
   // Client pointed at 3 views in S20. All required a scan of S20 away from

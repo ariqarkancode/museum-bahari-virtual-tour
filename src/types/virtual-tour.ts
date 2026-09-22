@@ -140,6 +140,21 @@ export type Collection = {
    * scene instead of guessing.
    */
   primarySceneId?: string;
+
+  /**
+   * QR/deep-link landing scene for a collection that is NOT part of the
+   * canonical QR set (see `primarySceneId` above) but still needs a working
+   * `/c/[collectionId]` deep link — e.g. an "extra" QR printed for a scene
+   * audit before the collection is promoted to canonical. Purely a
+   * fallback POINTER, same contract as `primarySceneId` (no yaw/pitch of
+   * its own; still comes from `getCollectionPlacement`). Resolution order
+   * in `resolveDeepLinkEntry` (virtual-tour/page.tsx) is: `primarySceneId`
+   * first, then this field, then the tour's normal first scene.
+   * `undefined` for every collection except where explicitly set. Setting
+   * this does NOT add the collection to `generate-qr.ts`'s canonical
+   * count — that script only ever reads `primarySceneId`.
+   */
+  deepLinkSceneId?: string;
 };
 
 /**

@@ -29,15 +29,17 @@ const AMBIENCE_URL = "/audio/museum-ambience.mp3";
  * URL's `collection` param is on this page's very first render — see
  * `VirtualTourPage`'s own `useState(() => ...)` call sites below for why
  * that has to be a lazy initializer, same pattern `currentRoomId` already
- * uses for `rooms[0].id`. `primarySceneId` (not yaw/pitch) is the only
- * thing the URL ever points at; the actual camera numbers still come from
- * `getCollectionPlacement`, i.e. straight out of
- * `DEV_COLLECTION_PLACEMENTS` — the QR flow never carries yaw/pitch of its
- * own. Returns the tour's normal `rooms[0].id` (and no camera override) for
- * every case that isn't a fully-resolved, placed COL-14-style deep link: no
- * `?collection=` param, an unknown id, or a known id with no
- * `primarySceneId`/no matching placement yet — normal `/virtual-tour`
- * behavior must stay byte-identical to before this feature existed.
+ * uses for `rooms[0].id`. `primarySceneId` — or, for a non-canonical
+ * collection with no `primarySceneId`, `deepLinkSceneId` (see that field's
+ * own doc comment on `Collection`) — is the only thing the URL ever points
+ * at; the actual camera numbers still come from `getCollectionPlacement`,
+ * i.e. straight out of `DEV_COLLECTION_PLACEMENTS` — the QR flow never
+ * carries yaw/pitch of its own. Returns the tour's normal `rooms[0].id`
+ * (and no camera override) for every case that isn't a fully-resolved,
+ * placed deep link: no `?collection=` param, an unknown id, or a known id
+ * with neither `primarySceneId` nor `deepLinkSceneId`/no matching
+ * placement yet — normal `/virtual-tour` behavior must stay byte-identical
+ * to before this feature existed.
  */
 function resolveDeepLinkEntry(collectionId: string | null): {
   initialRoomId: string;
@@ -46,12 +48,16 @@ function resolveDeepLinkEntry(collectionId: string | null): {
   if (!collectionId) return { initialRoomId: rooms[0].id };
 
   const collection = getCollectionById(collectionId);
-  if (!collection?.primarySceneId) return { initialRoomId: rooms[0].id };
+  // primarySceneId (canonical QR entry) takes priority; deepLinkSceneId is
+  // only a fallback for collections not (yet) in the canonical set — see
+  // both fields' own doc comments on `Collection`.
+  const targetSceneId = collection?.primarySceneId ?? collection?.deepLinkSceneId;
+  if (!targetSceneId) return { initialRoomId: rooms[0].id };
 
-  const placement = getCollectionPlacement(collection.primarySceneId, collectionId);
+  const placement = getCollectionPlacement(targetSceneId, collectionId);
   if (!placement) return { initialRoomId: rooms[0].id };
 
-  return { initialRoomId: collection.primarySceneId, initialCameraOverride: placement };
+  return { initialRoomId: targetSceneId, initialCameraOverride: placement };
 }
 
 /**
