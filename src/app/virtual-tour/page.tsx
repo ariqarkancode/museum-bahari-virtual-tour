@@ -1,20 +1,16 @@
 "use client";
 
-import { Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Collection, CollectionSheetState, Hotspot } from "@/types/virtual-tour";
 import {
   collections,
   getCollectionById,
   getCollectionPlacement,
-  getZoneCollections,
-  getZoneForSceneId,
   rooms,
 } from "@/data/mock-tour";
 import { PanoramaViewer } from "@/components/virtual-tour/PanoramaViewer";
 import { RoomControls } from "@/components/virtual-tour/RoomControls";
-import { ZoneCollectionsChip } from "@/components/virtual-tour/ZoneCollectionsChip";
-import { ZoneCollectionsDrawer } from "@/components/virtual-tour/ZoneCollectionsDrawer";
 import { CollectionSheet } from "@/components/collection/CollectionSheet";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -122,13 +118,6 @@ function VirtualTourPageInner() {
   // `showAudioPrompt` true) itself only ever runs once per mount.
   const [audioPromptDismissed, setAudioPromptDismissed] = useState(false);
   const [isRequestingAmbience, setIsRequestingAmbience] = useState(false);
-  const [isZoneDrawerOpen, setIsZoneDrawerOpen] = useState(false);
-  // Reported by ZoneCollectionsDrawer itself, not derived from
-  // `isZoneDrawerOpen` — stays true for the drawer's whole closing
-  // animation, only flipping false once it has actually finished and
-  // unmounted, so the panorama stays frozen for the full close transition
-  // (see `suspendInteraction` below), not just until the close tap fires.
-  const [isZoneDrawerVisible, setIsZoneDrawerVisible] = useState(false);
   const [isLoading] = useState(false);
   const [error] = useState<string | null>(null);
 
@@ -209,26 +198,6 @@ function VirtualTourPageInner() {
     setAudioPromptDismissed(true);
   }, []);
 
-  // Zone-persistent collection access (client request): a SEPARATE concern
-  // from the physical orange hotspots above, which are untouched. Zone
-  // membership and its collection list are both derived from `rooms`
-  // itself (see mock-tour.ts's getZoneForSceneId/getZoneCollections) —
-  // no second, hand-maintained "which collection belongs to which zone"
-  // list exists here to drift out of sync.
-  const currentZone = getZoneForSceneId(currentRoomId);
-  const zoneCollections = useMemo(
-    () => (currentZone ? getZoneCollections(currentZone) : []),
-    [currentZone],
-  );
-
-  const handleZoneCollectionSelect = useCallback(
-    (collectionId: string) => {
-      setIsZoneDrawerOpen(false);
-      openCollection(collectionId);
-    },
-    [openCollection],
-  );
-
   if (isLoading) {
     return (
       <main className="flex min-h-dvh flex-1">
@@ -285,26 +254,13 @@ function VirtualTourPageInner() {
         onRoomChange={handleRoomChange}
         onHotspotActivate={handleHotspotActivate}
         onLoad={handlePanoramaLoad}
-        suspendInteraction={sheetState !== "closed" || isZoneDrawerVisible}
+        suspendInteraction={sheetState !== "closed"}
       />
 
       <RoomControls
         onExit={() => router.push("/")}
         onToggleAmbience={toggleAmbience}
         isAmbienceOn={isAmbienceOn}
-      />
-
-      <ZoneCollectionsChip
-        count={zoneCollections.length}
-        onClick={() => setIsZoneDrawerOpen(true)}
-      />
-
-      <ZoneCollectionsDrawer
-        isOpen={isZoneDrawerOpen}
-        collections={zoneCollections}
-        onSelect={handleZoneCollectionSelect}
-        onClose={() => setIsZoneDrawerOpen(false)}
-        onVisibilityChange={setIsZoneDrawerVisible}
       />
 
       <CollectionSheet

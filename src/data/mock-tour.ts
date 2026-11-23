@@ -30,6 +30,16 @@ const COLLECTION_RECORDS: ReadonlyArray<{
    * above). `undefined` for every record except where a client explicitly
    * asked for one based only on what's visibly in the photo/panorama. */
   shortDescription?: string;
+  /** Full description text, supplied verbatim by the client (dosen
+   * pembimbing) via the "Deskripsi Koleksi Miniatur Kapal" document —
+   * NOT drafted or fabricated by dev. `undefined` for every record except
+   * the 10 matched against that document (matching done by cross-
+   * referencing the document's reference photos against each record's
+   * own placement/pedestal/poster — see the placement comments below for
+   * the specific evidence per record). Passed through to
+   * `Collection.description` below, not `officialDescription` — this is
+   * client-supplied copy, not yet museum-curator-validated. */
+  description?: string;
   /** QR/deep-link proof-of-concept (see `/c/[collectionId]` and
    * `Collection.primarySceneId`'s own doc comment). `undefined` for every
    * record except COL-14, the one POC collection — not a claim about
@@ -64,7 +74,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-04", title: "Perahu Miniatur Cokelat", filename: "IMG_20260806_114409.jpg.jpeg", primarySceneId: "S05" },
   { id: "COL-05", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114420.jpg.jpeg", primarySceneId: "S05" },
   { id: "COL-06", title: "Perahu Kayu Cokelat", filename: "IMG_20260806_114430.jpg.jpeg", primarySceneId: "S06" },
-  { id: "COL-07", title: "Perahu Hijau", filename: "IMG_20260806_114455.jpg.jpeg", primarySceneId: "S08" },
+  {
+    id: "COL-07",
+    title: "Perahu Hijau",
+    filename: "IMG_20260806_114455.jpg.jpeg",
+    primarySceneId: "S08",
+    // Description supplied by client (dosen pembimbing), matched to this
+    // record via cross-reference of the client's reference photo against
+    // this object's physical appearance (green dragon-head canoe, S08) —
+    // see the client-supplied "Deskripsi Koleksi" document.
+    description:
+      "Perahu Belang merupakan perahu tradisional masyarakat Banda yang bernilai sejarah dan budaya. Perahu ini menjadi simbol perjuangan, kebersamaan, dan pewarisan adat masyarakat Banda.",
+  },
   // Media reassignment (audit pass): filename below reassigned from
   // COL-26's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the ship-in-bottle
@@ -134,7 +155,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // actually depict this collection's physical object (the twin-mast
   // white schooner with blue-striped waterline, dark bench, S15), not
   // COL-11's own object.
-  { id: "COL-18", title: "Perahu Layar Putih Panjang", filename: "IMG_20260806_114546.jpg.jpeg", primarySceneId: "S15" },
+  {
+    id: "COL-18",
+    title: "Perahu Layar Putih Panjang",
+    filename: "IMG_20260806_114546.jpg.jpeg",
+    primarySceneId: "S15",
+    // Description supplied by client (dosen pembimbing) — matched via this
+    // record's own confirmed photo (IMG...114546), which is an exact visual
+    // match (hull, rigging, "Daun Kelapa Itu Jadi Ikan" poster, Buton tag)
+    // to the client's reference photo. See "Deskripsi Koleksi" document.
+    description:
+      "Perahu Lambo hampir sama bentuk dan cirinya dengan Pinisi, bahkan nama alat, bagian, dan tata cara pembuatannya juga serupa dengan Pinisi. Perbedaan yang dapat dilihat adalah bentuk, letak, dan jumlah layar serta jumlah tiang agungnya.\n\nJika Pinisi memiliki beberapa buah layar yang terdiri dari dua bentuk — trapesium dan segitiga — dan memiliki dua tiang agung, Perahu Lambo hanya memiliki dua buah layar berbentuk segitiga siku-siku dan satu tiang agung. Lambo Palari sendiri memiliki dua buah kemudi di samping kanan dan kiri buritan, seperti Pinisi. Ciri spesifik lainnya adalah buritan Palari yang berbentuk huruf V.",
+  },
   { id: "COL-19", title: "Kapal Miniatur Cokelat", filename: "IMG_20260806_114725.jpg.jpeg", primarySceneId: "S15" },
   // Media reassignment (audit pass): filename below reassigned from
   // COL-17's old record — confirmed via cross-scene visual comparison to
@@ -144,7 +176,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // COL-39, which it actually depicts.
   { id: "COL-20", title: "Perahu Merah", filename: "IMG_20260806_114659.jpg.jpeg", primarySceneId: "S23" },
   { id: "COL-21", title: "Perahu Merah Putih", filename: "IMG_20260806_114746.jpg.jpeg", primarySceneId: "S11" },
-  { id: "COL-22", title: "Perahu Cokelat Rangka", filename: "IMG_20260806_114752.jpg.jpeg", primarySceneId: "S11" },
+  {
+    id: "COL-22",
+    title: "Perahu Cokelat Rangka",
+    filename: "IMG_20260806_114752.jpg.jpeg",
+    primarySceneId: "S11",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("large wooden double-outrigger canoe
+    // with a tan/burlap sail", S11), which is an exact visual match (white
+    // hull, double cadik, two woven sails) to the client's reference photo.
+    description:
+      'Jung atau Jong merupakan jenis kapal besar yang berkembang di kawasan Asia Tenggara, termasuk di wilayah Nusantara. Kapal ini dikenal dalam sejarah pelayaran sebagai salah satu sarana transportasi laut yang memiliki kapasitas angkut besar.\n\nDalam kajian sejarah, Denys Lombard menjelaskan bahwa Jung berasal dari kawasan Asia Tenggara. Kapal ini juga banyak dicatat oleh penjelajah Eropa yang melakukan perjalanan di kawasan Laut Selatan atau perairan Kun-lun.\n\nJung digunakan masyarakat kepulauan Nusantara untuk mengarungi lautan dan menghubungkan berbagai pusat perdagangan. Kapasitas angkut yang besar menjadi salah satu keunggulan utamanya. Jung merupakan representasi perkembangan teknologi maritim masyarakat Nusantara. Penggunaan cadik pada model yang dipamerkan memperlihatkan salah satu bentuk adaptasi desain kapal terhadap kebutuhan pelayaran.\n\nNama "Borobudur Majapahit" pada salah satu koleksi museum menghubungkan interpretasi kapal dengan warisan sejarah maritim Nusantara. Namun, nama tersebut tidak dengan sendirinya membuktikan bahwa miniatur ini merupakan replika persis kapal dari masa Majapahit.',
+  },
   // Media reassignment (audit pass): filename below reassigned from
   // COL-08's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the curved brown
@@ -199,7 +242,17 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // rather than pointing a new placement at an already-used id — filename
   // is a placeholder (reuses an existing photo) until a real photo of
   // these specific objects is supplied.
-  { id: "COL-29", title: "Kapal Layar Kuning Hias", filename: "IMG_20260806_114929.jpg.jpeg" },
+  {
+    id: "COL-29",
+    title: "Kapal Layar Kuning Hias",
+    filename: "IMG_20260806_114929.jpg.jpeg",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("ship model on a black pedestal, in
+    // front of the 'Pandai Besi, Ikan Gabus, dan Laron' wall poster", S20),
+    // an exact match to the client's reference photo and its visible poster.
+    description:
+      "Perahu Lis-alis atau les-ales merupakan perahu tradisional dari Jawa Timur, tepatnya berasal dari Pulau Madura. Secara keseluruhan, bila dilihat dengan seksama, bagian moncongnya menyerupai ikan yang sedang menganga. Bagian moncong yang menjadi salah satu ciri khas ini disebut dengan antek, dantek, atau jabaran — merupakan terusan lunas yang berfungsi sebagai bumper. Berdasarkan catatan Sulaiman dalam bukunya berjudul Perahu Madura, Perahu Lis-alis ini biasa ditemukan di pelabuhan-pelabuhan sekitar bagian barat Pulau Madura.",
+  },
   { id: "COL-30", title: "Kapal Layar Putih Panjang", filename: "IMG_20260806_114929.jpg.jpeg" },
   { id: "COL-31", title: "Perahu Biru Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-32: 1 more new S20 object, same situation as COL-29/30/31 above —
@@ -215,7 +268,17 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-36", title: "Kapal Kayu Putih Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-37/38/39: 3 new S28 objects, same situation as COL-29..36 above.
   { id: "COL-37", title: "Perahu Hias Bendera Kertas", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-38", title: "Kapal Layar Emas Besar", filename: "IMG_20260806_114929.jpg.jpeg" },
+  {
+    id: "COL-38",
+    title: "Kapal Layar Emas Besar",
+    filename: "IMG_20260806_114929.jpg.jpeg",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("large golden wooden ship with tall
+    // masts on its own white pedestal", S28), an exact match to the
+    // client's reference photo and the visible "Kisah Pulau Venue" poster.
+    description:
+      "Miniatur kapal VOC ini menggambarkan kekuatan armada perdagangan Eropa yang melakukan pelayaran dari Amsterdam menuju Batavia. Kapal-kapal Eropa memiliki karakteristik lambung tebal dengan konstruksi papan berlapis. Tiga tiang utama dan layar persegi merupakan karakteristik yang ditampilkan pada miniatur kapal Eropa dalam koleksi Museum Bahari. Ornamen pada bagian buritan memiliki fungsi sebagai identitas dan simbol perdagangan.\n\nKehadiran miniatur kapal Eropa bersama miniatur kapal tradisional nusantara menggambarkan pertemuan teknologi maritim barat dan timur di pelabuhan Batavia.",
+  },
   // Media reassignment (audit pass): filename below reassigned from
   // COL-20's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the red-roofed
@@ -225,7 +288,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-40", title: "Perahu Cokelat Danau Laut Tador", filename: "IMG_20260806_114929.jpg.jpeg" },
   { id: "COL-41", title: "Miniatur Perahu Vitrin", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-42/43: 2 new S30 objects, same situation as COL-29..41 above.
-  { id: "COL-42", title: "Kapal Kayu Biru Vitrin", filename: "IMG_20260806_114929.jpg.jpeg" },
+  {
+    id: "COL-42",
+    title: "Kapal Kayu Biru Vitrin",
+    filename: "IMG_20260806_114929.jpg.jpeg",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record's placement (S30, blue pedestal, near "Danau Laut Tador"
+    // poster), an exact visual match to the client's reference photo. Note
+    // this record's own filing comment above ("wooden ship model in its
+    // own glass case") does not match the object's live appearance (a
+    // bamboo/wood frame structure, consistent with "bagan apung") — flagged
+    // here rather than silently trusted, per live visual verification.
+    description:
+      "Bagan apung merupakan salah satu teknologi penangkapan ikan tradisional yang digunakan oleh masyarakat pesisir Indonesia. Alat tangkap ini berbentuk konstruksi terapung yang dilengkapi rangka penyangga, jaring, serta perlengkapan pendukung seperti lampu dan alat penggulung jaring. Struktur utamanya umumnya menggunakan kayu atau bambu yang disusun membentuk kerangka untuk menopang kegiatan penangkapan ikan di perairan.\n\nPengoperasian bagan apung menggunakan prinsip lift net atau jaring angkat dengan memanfaatkan cahaya lampu untuk menarik dan mengumpulkan ikan di sekitar area penangkapan. Setelah ikan berkumpul di bawah bagan, jaring diturunkan ke dalam air, kemudian diangkat kembali menggunakan mekanisme penggulung untuk memperoleh hasil tangkapan. Teknologi ini umumnya digunakan untuk menangkap ikan pelagis berukuran kecil, seperti ikan teri, ikan layang, ikan selar, dan ikan tembang.\n\nKeberadaan bagan apung mencerminkan pengetahuan dan keterampilan masyarakat pesisir dalam mengembangkan teknologi penangkapan ikan dengan memanfaatkan kondisi alam dan perilaku ikan. Selain menjadi sarana untuk memenuhi kebutuhan pangan, bagan apung juga memiliki peran dalam mendukung aktivitas ekonomi dan mata pencaharian masyarakat nelayan. Teknologi ini merepresentasikan hubungan erat antara kehidupan masyarakat pesisir, pengetahuan lokal, dan pemanfaatan sumber daya laut secara tradisional.",
+  },
   { id: "COL-43", title: "Rangka Perahu Cadik", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-44/45: 2 new S31 objects, same situation as COL-29..43 above.
   { id: "COL-44", title: "Perahu Kuning Beungong Meulu", filename: "IMG_20260806_114929.jpg.jpeg" },
@@ -233,7 +309,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // COL-24's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the cross-shaped-
   // sail galleon in a glass case at S31), not COL-24's object.
-  { id: "COL-45", title: "Kapal Layar Emas Vitrin", filename: "IMG_20260806_114828.jpg.jpeg" },
+  {
+    id: "COL-45",
+    title: "Kapal Layar Emas Vitrin",
+    filename: "IMG_20260806_114828.jpg.jpeg",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("cross-shaped-sail galleon in a
+    // glass case at S31"), an exact match to the client's reference photo
+    // (red-cross sails, Order of Christ pattern) and the visible "Kisah
+    // Cesar Pax (Penjaga Sungai Ayip)" poster.
+    description:
+      "Flor de la Mar, yang artinya 'Bunga Laut', adalah kapal carrack tiga tiang seberat 400 ton yang tenggelam pada tahun 1511 saat mengangkut muatan harta yang besar untuk raja Portugal. Kapal carrack adalah kapal laut berukuran besar dengan konstruksi carvel: cukup besar untuk tetap stabil di laut yang berat dan perjalanan jauh.\n\nFlor de la Mar dibangun di Lisbon pada tahun 1502 untuk digunakan oleh Armada India Portugis guna mengantar pasukan, pejabat, misionaris, dan pemukim antara Eropa dan Asia, selain juga terlibat dalam perdagangan rempah untuk dijual di pasar Eropa. Kapal ini panjangnya sekitar 36 meter, dioperasikan oleh kru sekitar 500 pelaut, serta dilengkapi dengan 50 meriam.\n\nFlor de la Mar memulai pelayaran perdananya pada 1502 di bawah komando Estevao da Gama, seorang navigator dan penjelajah Portugis yang dikenal karena penemuannya terhadap pulau Trindade dan Martim Vaz (di Brazil). Pada tahun 1510, kapal ini mendukung penaklukan Goa, lalu Malaka pada 1511. Setelah jatuhnya Malaka, Sultan terakhir, Mahmud Syah, melarikan diri menyeberangi Semenanjung Melayu ke Pahang di pantai timur, dan mencoba sia-sia mendapatkan bantuan dari Cina.\n\nOrang Portugis mengumpulkan kekayaan dari istana Sultan dan memuatnya ke Flor de la Mar untuk dibawa ke istana Raja Manuel I di Lisbon. Beberapa sumber juga melaporkan bahwa kapal ini membawa hadiah dari Raja Siam untuk Manuel, beserta harta pribadi Albuquerque (termasuk gelang Raajah Sabandar), menjadikan kargonya salah satu harta terbesar yang pernah dikumpulkan angkatan laut Portugis. Saat berlayar di sepanjang pesisir Pulau Sumatra di Selat Malaka, kapal ini tersambar badai dan karam di beberapa karang. Sebagian besar awak meninggal, meskipun Albuquerque berhasil selamat dengan menggunakan rakit darurat.",
+  },
   // COL-46/47: 2 new S03 objects, same situation as COL-29..45 above.
   // deepLinkSceneId set (audit pass, client request): both have a genuine
   // S03 placement row below but no primarySceneId, so their `/c/[id]` deep
@@ -252,7 +339,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-51", title: "Perahu Anyaman Berduri", filename: "IMG_20260806_114929.jpg.jpeg" },
   // COL-52/53: 2 new S06 objects, same situation as COL-29..51 above.
   { id: "COL-52", title: "Perahu Cadik Kayu Merah", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-53", title: "Perahu Cadik Mungil", filename: "IMG_20260806_114929.jpg.jpeg" },
+  {
+    id: "COL-53",
+    title: "Perahu Cadik Mungil",
+    filename: "IMG_20260806_114929.jpg.jpeg",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("delicate outrigger canoe, red/pink
+    // hull, beaded detail, white pedestal", S06), an exact match to the
+    // client's reference photo and the visible "Kisah Pulau Venue — Papua
+    // Barat" poster.
+    description:
+      "Perahu Tradisional Papua memiliki bentuk yang beragam, namun umumnya perahu tersebut memiliki penyeimbang yang disebut juga dengan cadik. Perahu bercadik ganda ini merupakan perahu tradisional masyarakat Biak — perahu yang lahir dari pengembangan teknologi maritim tradisional masyarakat pesisir Papua, yang menggunakan perahu ini sebagai kendaraan sehari-hari. Cadik ganda pada perahu berfungsi untuk menjaga kestabilan perahu ketika digunakan di perairan. Konstruksi dan penggunaan kayu pada perahu ini menunjukkan keterampilan masyarakat dalam mengolah kayu menjadi sarana transportasi laut.\n\nKeunikan perahu ini juga terlihat dari penggunaan dekorasi berwarna-warni pada bagian tepi badan kapal. Dekorasi ini melambangkan kekayaan ekspresi seni dalam tradisi maritim masyarakat Papua. Selain berfungsi sebagai sarana transportasi antar pulau, perahu ini juga mendukung aktivitas penangkapan ikan dan kehidupan masyarakat pesisir. Keberadaan perahu ini menjadi representasi hubungan erat antara pengetahuan lokal, keterampilan pembuatan perahu, dan kemampuan masyarakat dalam menyesuaikan teknologi maritim dengan karakteristik lingkungan kepulauan di Papua.",
+  },
   // COL-54/55: 2 new S07 objects, same situation as COL-29..53 above.
   { id: "COL-54", title: "Perahu Kuning Jingga", filename: "IMG_20260806_114929.jpg.jpeg" },
   { id: "COL-55", title: "Perahu Cadik Merah Tua", filename: "IMG_20260806_114929.jpg.jpeg" },
@@ -282,6 +380,12 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     filename: "IMG_20260806_114929.jpg.jpeg",
     // QR 31-final set (client selection) — S23 is its only placement.
     primarySceneId: "S23",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its own dev comment ("large three-mast tall ship, cream
+    // sails, brown wooden hull, dedicated blue pedestal", S23), an exact
+    // match to the client's reference photo.
+    description:
+      "Seheboeter Oranje Nassau adalah nama kapal Belanda yang datang ke Desa Lonthoir, Banda Neira, pada tahun 1614. Dalam hikayat Banda Lonthoir, kapal ini datang untuk membeli daun pala dan menjadi bagian dari awal hubungan dagang dengan masyarakat Lonthoir.\n\nHubungan keduanya pada awalnya berlangsung baik — masyarakat Lonthoir menerima kedatangan Belanda dan berinteraksi dalam kegiatan perdagangan. Namun, hubungan itu kemudian memburuk setelah terjadi perselisihan dan serangan. Konflik berkembang menjadi peperangan, sebelum akhirnya para pemimpin Lonthoir dan Belanda kembali berunding dan menjalin hubungan untuk menghadapi Portugis.\n\nSetelah Portugis meninggalkan Banda, Belanda membangun Benteng Nassau di Banda Neira, di atas bekas fondasi benteng Portugis. Nama Benteng Nassau diambil dari nama kapal Oranje Nassau, dan peninggalannya masih dapat dikunjungi hingga kini. Model kapal ini dibuat berdasarkan gambar ilustrasi dalam Hikayat Banda Lonthoir yang menggambarkan penampakan kapal tersebut.",
   },
   // COL-64: 1 new S25 object (a single-mast wooden ship with a plain white
   // sail, on its own dedicated blue pedestal, visible right at S25's own
@@ -340,6 +444,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     shortDescription: "Model perahu panjang berlambung merah-biru dengan atap/kabin kayu cokelat, di atas pedestal hitam.",
     // QR 31-final set (client selection) — S29 is its only placement.
     primarySceneId: "S29",
+    // Description supplied by client (dosen pembimbing) — matched to this
+    // record via its pedestal color (black) and Zone B placement, an exact
+    // match to the client's reference photo.
+    description:
+      "Perahu Kelulus merupakan perahu dayung nusantara yang digunakan sebagai bagian armada perang. Bentuknya yang kecil, lincah, dan aerodinamis membuat perahu ini efektif untuk bergerak cepat dan menembus pertahanan musuh.",
   },
   {
     id: "COL-68",
@@ -400,7 +509,15 @@ const COLLECTION_RECORDS: ReadonlyArray<{
 ];
 
 export const collections: Collection[] = COLLECTION_RECORDS.map(
-  ({ id, title, filename, shortDescription, primarySceneId, deepLinkSceneId }) => {
+  ({
+    id,
+    title,
+    filename,
+    shortDescription,
+    description,
+    primarySceneId,
+    deepLinkSceneId,
+  }) => {
     const path = `/collections/${filename}`;
     return {
       id,
@@ -414,9 +531,13 @@ export const collections: Collection[] = COLLECTION_RECORDS.map(
       // the missing description rather than inventing one — see
       // CollectionPeek / CollectionDetail.
       shortDescription,
-      // description / officialName / officialDescription deliberately
-      // omitted for every record, COL-64 included — `shortDescription` above
-      // is a plain visual-only line, not a full/official description.
+      // description: passed through for the 10 records matched against the
+      // client's "Deskripsi Koleksi" document (see each record's own
+      // matching comment above) — `undefined` for every other record.
+      // officialName / officialDescription remain deliberately omitted for
+      // every record: this is client-supplied copy, not yet
+      // museum-curator-validated.
+      description,
       // primarySceneId: passed through only for COL-14 (QR POC) — see its
       // own doc comment on `Collection` for what this does and doesn't mean.
       primarySceneId,
