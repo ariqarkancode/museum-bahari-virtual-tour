@@ -1467,20 +1467,51 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // sharing the blue display pedestal in S10's default landing view.
   // Client reviewed both live (yaw 39.74/69.67 and 55/83.24 respectively,
   // both verified on-hull via `getBoundingClientRect()` before this) and
-  // asked for both removed. Neither collection has any other placement in
-  // any scene, so both are now unreachable in the tour — left in
-  // `COLLECTION_RECORDS` rather than deleted, since removing the records
-  // themselves wasn't asked for (same handling as `COL-56` above).
+  // asked for both removed.
+  //
+  // Reposition pass (Master's direction, this change): re-solved both via
+  // a pixel-crop/crosshair verification method against the live
+  // equirectangular panorama (ground-truth yaw/pitch<->pixel formula,
+  // confirmed exact for this panorama's resolution), clicked directly on
+  // each hull. Final values land within 1-3° of the historical yaw figures
+  // above, cross-confirming both the old and new methods independently.
+  { sceneId: "S10", collectionId: "COL-58", yaw: 73.0, pitch: -10.2 },
+  { sceneId: "S10", collectionId: "COL-59", yaw: 82.3, pitch: -11.2 },
   // COL-12 ("Perahu Biru Merah") and COL-13 ("Perahu Merah Biru")
   // previously each had one placement here — the small sailboat on the
   // dark table near the "Para Nelayan..." wall poster, and the boat on
   // its own blue pedestal further down the hall, both visible together in
   // S11's own default landing view. Client reviewed both live and asked
-  // for both removed. Neither collection has any other placement in any
-  // scene, so both are now unreachable in the tour — left in
-  // `COLLECTION_RECORDS` rather than deleted, since removing the records
-  // themselves wasn't asked for (same handling as `COL-56`/`COL-58`/
-  // `COL-59` above).
+  // for both removed.
+  //
+  // Reposition pass (Master's direction, this change): the real reference
+  // photos for COL-12/COL-13 (`IMG_20260806_114605`/`114614`) do NOT
+  // depict the S11 objects described above at all — they show a long
+  // teal/red ceremonial canoe and a flat unsailed "Perahu Gulang", both
+  // photographed in front of the "Legenda Pesut Mahakam"/"Legenda Danau
+  // Lipan" wall posters, which only exist in S18, not S11. The S11
+  // objects in the old comment are a different, as-yet-unidentified pair
+  // — left untouched/unreachable here, not reassigned.
+  //
+  // Found both real objects in S18 by scanning for that poster pair:
+  // - COL-12's canoe: confirmed via crosshair on its hull.
+  // - COL-13's "Perahu Gulang": its hull position (~yaw -168.5/pitch
+  //   -15.8) lands within ~5° of `COL-62`'s existing S18 placement below
+  //   ("Perahu Cadik Merah Biru", a new/no-dedicated-photo record whose
+  //   own description — small red/blue canoe on a red wooden stool —
+  //   matches COL-13's real photo almost exactly). Treated as the same
+  //   physical object already covered by `COL-62`, per Master's direction
+  //   — COL-13 is NOT given a new placement, to avoid a duplicate hotspot
+  //   (same handling as `COL-57`/`COL-10` elsewhere in this file).
+  //
+  // Separately noted (NOT fixed here, out of this change's scope): COL-12's
+  // canoe sits within ~2-3° of `COL-25`'s existing S18 secondary placement
+  // (below, in the S18 cross-scene-audit block) — but COL-25's own real
+  // photo (`IMG_20260806_114836`) shows an unrelated dark rowboat with
+  // crossed oars, so that S18 row for COL-25 appears to be misplaced onto
+  // the wrong object, pre-dating this change. Flagged for Master/dosen
+  // decision, left as-is here.
+  { sceneId: "S18", collectionId: "COL-12", yaw: 152.2, pitch: -30.64 },
   // Follow-up: client pointed at 2 more views in S11, distinct from the
   // F65 pair above. Both objects required a scan of S11 beyond the default
   // landing heading (S11's own defaultYaw of 47, untouched by this change):
@@ -1525,11 +1556,17 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // verification against each one's own calibration camera at the time,
   // client review found both actually rendering on wooden ceiling pillars
   // in front of the boats, not on the boats themselves, and asked for
-  // both removed. Neither collection has any other placement in any
-  // scene, so both are now unreachable in the tour — left in
-  // `COLLECTION_RECORDS` rather than deleted, since removing the records
-  // themselves wasn't asked for (same handling as `COL-56`/`COL-58`/
-  // `COL-59`/`COL-12`/`COL-13` above).
+  // both removed.
+  //
+  // Reposition pass (Master's direction, this change): re-solved both via
+  // the same pixel-crop/crosshair method as COL-58/COL-59 above, choosing
+  // camera angles clear of the occluding ceiling pillars this time before
+  // reading each hull's position. COL-60 ("Kembar"/twin) is the pair of
+  // cream-sailed boats sharing one blue pedestal; COL-61 ("Tunggal"/
+  // single) is the lone cream-sailed boat on the next pedestal further
+  // down, previously the one partly hidden behind the pillar.
+  { sceneId: "S12", collectionId: "COL-60", yaw: -160.5, pitch: -14.5 },
+  { sceneId: "S12", collectionId: "COL-61", yaw: -142.04, pitch: -6.76 },
   // Cross-scene visibility audit (client request), continuing the same
   // method used for S03-S05 and S06-S10, this time on S11-S12-S14-S15
   // (S13 is excluded from the tour topology — see EXCLUDED_SCENE_IDS — so
