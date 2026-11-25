@@ -62,10 +62,22 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // deleted) as a historical entry, same handling as COL-56/58/59/etc.
   { id: "COL-01", title: "Perahu Layar Kuning", filename: "IMG_20260806_114215.jpg.jpeg",
   shortDescription: "Model perahu kayu dengan layar berwarna kuning. (Belum ada titik hotspot aktif di tur.)",},
+  // Media reassignment (audit pass, 2026-11-25): this record's original
+  // filename (114230) was confirmed via direct pixel-for-pixel comparison
+  // to be a SECOND photo angle of COL-12's own object (same canoe, same
+  // "Legenda Pesut Mahakam/Danau Lipan" posters, same AC unit, same
+  // pedestal) — not a photo of this collection's actual object (the large
+  // 3-mast cream-sailed ship at S03/S04/S05). It is not a simple two-way
+  // swap: no other catalogued collection's description matches this
+  // record's real object either, after checking all 28 available photos
+  // and the other collections' descriptions. So this falls back to the
+  // shared placeholder rather than keep showing COL-12's boat under
+  // COL-02's name. Needs a real reference photo of this object before QR
+  // is safe to print.
   {
     id: "COL-02",
     title: "Kapal Layar Salib Besar",
-    filename: "IMG_20260806_114230.jpg.jpeg",
+    filename: "IMG_20260806_114929.jpg.jpeg",
     shortDescription: "Model kapal kayu bertiang tiga dengan layar krem bersalib merah, lambung kayu cokelat besar.",
     // S04 is COL-02's ORIGINAL placement (F56 — direct client request); its
     // S03/S05 rows in DEV_COLLECTION_PLACEMENTS were added later purely via
@@ -100,17 +112,36 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // depicts.
   { id: "COL-08", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114840.jpg.jpeg",
   shortDescription: "Model perahu kayu memanjang berwarna cokelat.", primarySceneId: "S06" },
+  // Media reassignment (audit pass, 2026-11-25): this record's original
+  // filename (114514, a small boat with two tan woven-palm-leaf sails) was
+  // confirmed via direct visual inspection to depict an object that is NOT
+  // this collection's own (the large 3-mast cream-sailed ship at S07/S08).
+  // Checked against all 28 available photos and every other collection's
+  // description/placement in this file — no confirmed match found for
+  // where this photo actually belongs. Falls back to the shared
+  // placeholder rather than keep showing the wrong object under COL-09's
+  // name. Needs a real reference photo of this object before QR is safe
+  // to print.
   {
     id: "COL-09",
     title: "Perahu Layar Cokelat",
-    filename: "IMG_20260806_114514.jpg.jpeg",
+    filename: "IMG_20260806_114929.jpg.jpeg",
     shortDescription: "Model kapal kayu bertiang tiga dengan layar krem, lambung kayu cokelat.",
     // S07 is COL-09's ORIGINAL placement (direct client request); its S08
     // row was added later purely via cross-scene audit — see the
     // "second placement for COL-09" comment on that row below.
     primarySceneId: "S07",
   },
-  { id: "COL-10", title: "Perahu Layar Biru Krem", filename: "IMG_20260806_114531.jpg.jpeg",
+  // Media reassignment (audit pass, 2026-11-25): this record's original
+  // filename (114531) was confirmed via direct visual comparison to
+  // actually depict COL-17's physical object (the yellow-sail boat
+  // decorated with colorful flags, on outrigger poles, S14) — not this
+  // collection's own (the blue-hulled boat with cream triangular sail at
+  // S07/S08) — reassigned there. No confirmed-correct photo exists yet for
+  // COL-10's own object, so this falls back to the shared placeholder
+  // rather than keep showing COL-17's boat under COL-10's name. Needs a
+  // real reference photo of this object before QR is safe to print.
+  { id: "COL-10", title: "Perahu Layar Biru Krem", filename: "IMG_20260806_114929.jpg.jpeg",
   shortDescription: "Model perahu berlambung biru dengan layar segitiga berwarna krem/putih.", primarySceneId: "S07" },
   // Media reassignment (audit pass): this record's original filename
   // (114546) was confirmed to actually depict COL-18's physical object
@@ -126,10 +157,19 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   shortDescription: "Model perahu kayu berwarna biru dan merah. (Belum ada titik hotspot aktif di tur.)",},
   { id: "COL-13", title: "Perahu Merah Biru", filename: "IMG_20260806_114614.jpg.jpeg",
   shortDescription: "Model perahu kayu berwarna merah dan biru. (Belum ada titik hotspot aktif di tur.)",},
+  // Media reassignment (audit pass, 2026-11-25): this record's original
+  // filename (114620) was confirmed via direct visual comparison to
+  // actually depict COL-26's physical object (the small golden/yellow
+  // dragon-head boat on a white pedestal, seen across S18/S19/S20) — not
+  // this collection's own (the plain unsailed brown wooden frame boat at
+  // S03/S04) — reassigned there. No confirmed-correct photo exists yet for
+  // COL-14's own object, so this falls back to the shared placeholder
+  // rather than keep showing COL-26's boat under COL-14's name. Needs a
+  // real reference photo of this object before QR is safe to print.
   {
     id: "COL-14",
     title: "Perahu Rangka Cokelat Polos",
-    filename: "IMG_20260806_114620.jpg.jpeg",
+    filename: "IMG_20260806_114929.jpg.jpeg",
     shortDescription: "Model perahu rangka kayu polos berwarna cokelat tanpa layar.",
     // S03 is COL-14's ORIGINAL placement (F54 — the client's own direct
     // request), not the S04 one added later purely via cross-scene audit
@@ -154,12 +194,13 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     title: "Perahu Layar Warna-warni",
     // Media reassignment (audit pass): this record's original filename
     // (114659) was confirmed to actually depict COL-20's physical object,
-    // not this one — reassigned there. No confirmed-correct photo exists
-    // yet for COL-17's own object (the yellow multi-flag boat under
-    // "Pantangan Makan Ikan Moa"), so this falls back to the shared
-    // placeholder rather than keep showing the wrong photo. Needs a real
-    // replacement photo of this object before QR is safe to print.
-    filename: "IMG_20260806_114929.jpg.jpeg",
+    // not this one — reassigned there.
+    // Media reassignment (audit pass, 2026-11-25): now has a confirmed
+    // correct photo — filename below reassigned from COL-10's old record
+    // (114531), confirmed via direct visual comparison (yellow sail,
+    // colorful flags, outrigger poles, white pedestal at S14 — exact
+    // match) to actually depict this collection's own object.
+    filename: "IMG_20260806_114531.jpg.jpeg",
     shortDescription: "Model perahu kayu dengan layar kuning cerah berhias bendera warna-warni.",
     // S14 is COL-17's ORIGINAL placement (via its F67 correction); its S15
     // row was added later purely via cross-scene audit — see the "second
@@ -236,12 +277,14 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     title: "Perahu Naga Emas",
     // Media reassignment (audit pass): this record's original filename
     // (114840) was confirmed to actually depict COL-08's physical object
-    // (the ship-in-bottle at S06), not this one — reassigned there. No
-    // confirmed-correct photo exists yet for COL-26's own object (the
-    // small yellow decorated boat seen across S18/S19/S20), so this falls
-    // back to the shared placeholder rather than keep showing the wrong
-    // photo. Needs a real replacement photo of this object.
-    filename: "IMG_20260806_114929.jpg.jpeg",
+    // (the ship-in-bottle at S06), not this one — reassigned there.
+    // Media reassignment (audit pass, 2026-11-25): now has a confirmed
+    // correct photo — filename below reassigned from COL-14's old record
+    // (114620), confirmed via direct visual comparison against this
+    // collection's own S19/S20 placements (golden/yellow dragon-head boat,
+    // white pedestal — exact match) to actually depict this collection's
+    // own object.
+    filename: "IMG_20260806_114620.jpg.jpeg",
     shortDescription: "Model perahu layar berwarna emas/kuning dengan hiasan kepala naga, dipajang di atas pedestal putih.",
     // S19 is COL-26's ORIGINAL placement; its S18/S20 rows were added
     // later purely via cross-scene audit — see their own "second"/"third
