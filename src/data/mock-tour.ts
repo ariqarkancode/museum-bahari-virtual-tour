@@ -60,20 +60,26 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // boat — so this record is now unplaced/inactive rather than pointing
   // the canonical QR set at a nonexistent object. Record kept (not
   // deleted) as a historical entry, same handling as COL-56/58/59/etc.
-  { id: "COL-01", title: "Perahu Layar Kuning", filename: "IMG_20260806_114215.jpg.jpeg" },
+  { id: "COL-01", title: "Perahu Layar Kuning", filename: "IMG_20260806_114215.jpg.jpeg",
+  shortDescription: "Model perahu kayu dengan layar berwarna kuning. (Belum ada titik hotspot aktif di tur.)",},
   {
     id: "COL-02",
-    title: "Perahu Biru Panjang",
+    title: "Kapal Layar Salib Besar",
     filename: "IMG_20260806_114230.jpg.jpeg",
+    shortDescription: "Model kapal kayu bertiang tiga dengan layar krem bersalib merah, lambung kayu cokelat besar.",
     // S04 is COL-02's ORIGINAL placement (F56 — direct client request); its
     // S03/S05 rows in DEV_COLLECTION_PLACEMENTS were added later purely via
     // cross-scene audit (F55/F58), so S04 is the genuine primary location.
     primarySceneId: "S04",
   },
-  { id: "COL-03", title: "Perahu Miniatur Abu-Abu", filename: "IMG_20260806_114356.jpg.jpeg", primarySceneId: "S05" },
-  { id: "COL-04", title: "Perahu Miniatur Cokelat", filename: "IMG_20260806_114409.jpg.jpeg", primarySceneId: "S05" },
-  { id: "COL-05", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114420.jpg.jpeg", primarySceneId: "S05" },
-  { id: "COL-06", title: "Perahu Kayu Cokelat", filename: "IMG_20260806_114430.jpg.jpeg", primarySceneId: "S06" },
+  { id: "COL-03", title: "Perahu Cadik Putih Merah Muda", filename: "IMG_20260806_114356.jpg.jpeg",
+  shortDescription: "Model perahu cadik ganda panjang berwarna putih dan merah muda.", primarySceneId: "S05" },
+  { id: "COL-04", title: "Perahu Miniatur Cokelat", filename: "IMG_20260806_114409.jpg.jpeg",
+  shortDescription: "Model perahu kayu gelap dengan hiasan kepala naga di haluan.", primarySceneId: "S05" },
+  { id: "COL-05", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114420.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.", primarySceneId: "S05" },
+  { id: "COL-06", title: "Perahu Kayu Cokelat", filename: "IMG_20260806_114430.jpg.jpeg",
+  shortDescription: "Model perahu cadik ganda kayu berwarna cokelat kemerahan.", primarySceneId: "S06" },
   {
     id: "COL-07",
     title: "Perahu Hijau",
@@ -92,17 +98,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // display at S06), not COL-26's own object. The filename this record
   // previously held (114504) was reassigned to COL-23, which it actually
   // depicts.
-  { id: "COL-08", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114840.jpg.jpeg", primarySceneId: "S06" },
+  { id: "COL-08", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114840.jpg.jpeg",
+  shortDescription: "Model perahu kayu memanjang berwarna cokelat.", primarySceneId: "S06" },
   {
     id: "COL-09",
     title: "Perahu Layar Cokelat",
     filename: "IMG_20260806_114514.jpg.jpeg",
+    shortDescription: "Model kapal kayu bertiang tiga dengan layar krem, lambung kayu cokelat.",
     // S07 is COL-09's ORIGINAL placement (direct client request); its S08
     // row was added later purely via cross-scene audit — see the
     // "second placement for COL-09" comment on that row below.
     primarySceneId: "S07",
   },
-  { id: "COL-10", title: "Perahu Layar Kuning Cerah", filename: "IMG_20260806_114531.jpg.jpeg", primarySceneId: "S07" },
+  { id: "COL-10", title: "Perahu Layar Biru Krem", filename: "IMG_20260806_114531.jpg.jpeg",
+  shortDescription: "Model perahu berlambung biru dengan layar segitiga berwarna krem/putih.", primarySceneId: "S07" },
   // Media reassignment (audit pass): this record's original filename
   // (114546) was confirmed to actually depict COL-18's physical object
   // (the twin-mast white schooner at S15), not this one — reassigned
@@ -111,24 +120,30 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // pedestal at S08), so this falls back to the shared placeholder rather
   // than keep showing the wrong photo. Needs a real replacement photo of
   // this object before QR is safe to print.
-  { id: "COL-11", title: "Perahu Layar Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg", primarySceneId: "S08" },
-  { id: "COL-12", title: "Perahu Biru Merah", filename: "IMG_20260806_114605.jpg.jpeg" },
-  { id: "COL-13", title: "Perahu Merah Biru", filename: "IMG_20260806_114614.jpg.jpeg" },
+  { id: "COL-11", title: "Perahu Layar Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu dengan layar berwarna krem keputihan.", primarySceneId: "S08" },
+  { id: "COL-12", title: "Perahu Biru Merah", filename: "IMG_20260806_114605.jpg.jpeg",
+  shortDescription: "Model perahu kayu berwarna biru dan merah. (Belum ada titik hotspot aktif di tur.)",},
+  { id: "COL-13", title: "Perahu Merah Biru", filename: "IMG_20260806_114614.jpg.jpeg",
+  shortDescription: "Model perahu kayu berwarna merah dan biru. (Belum ada titik hotspot aktif di tur.)",},
   {
     id: "COL-14",
-    title: "Miniatur Kapal Layar Kuning",
+    title: "Perahu Rangka Cokelat Polos",
     filename: "IMG_20260806_114620.jpg.jpeg",
+    shortDescription: "Model perahu rangka kayu polos berwarna cokelat tanpa layar.",
     // S03 is COL-14's ORIGINAL placement (F54 — the client's own direct
     // request), not the S04 one added later purely via cross-scene audit
     // (F57) — see the DEV_COLLECTION_PLACEMENTS rows below for both. S03
     // is the more genuine "primary" physical location for a QR sticker.
     primarySceneId: "S03",
   },
-  { id: "COL-15", title: "Miniatur Kapal Layar Putih", filename: "IMG_20260806_114625.jpg.jpeg", primarySceneId: "S12" },
+  { id: "COL-15", title: "Miniatur Kapal Layar Putih", filename: "IMG_20260806_114625.jpg.jpeg",
+  shortDescription: "Model perahu kayu berlambung biru dengan layar krem dan dayung di kedua sisi.", primarySceneId: "S12" },
   {
     id: "COL-16",
     title: "Perahu Layar Putih",
     filename: "IMG_20260806_114643.jpg.jpeg",
+    shortDescription: "Model kapal kayu bertiang tiga besar dengan layar krem, lambung kayu cokelat.",
     // S12 is COL-16's ORIGINAL placement; its S14 row was added later
     // purely via cross-scene audit — see the "second placement for
     // COL-16" comment on that row below.
@@ -145,6 +160,7 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // placeholder rather than keep showing the wrong photo. Needs a real
     // replacement photo of this object before QR is safe to print.
     filename: "IMG_20260806_114929.jpg.jpeg",
+    shortDescription: "Model perahu kayu dengan layar kuning cerah berhias bendera warna-warni.",
     // S14 is COL-17's ORIGINAL placement (via its F67 correction); its S15
     // row was added later purely via cross-scene audit — see the "second
     // placement for COL-17" comment on that row below.
@@ -167,15 +183,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     description:
       "Perahu Lambo hampir sama bentuk dan cirinya dengan Pinisi, bahkan nama alat, bagian, dan tata cara pembuatannya juga serupa dengan Pinisi. Perbedaan yang dapat dilihat adalah bentuk, letak, dan jumlah layar serta jumlah tiang agungnya.\n\nJika Pinisi memiliki beberapa buah layar yang terdiri dari dua bentuk — trapesium dan segitiga — dan memiliki dua tiang agung, Perahu Lambo hanya memiliki dua buah layar berbentuk segitiga siku-siku dan satu tiang agung. Lambo Palari sendiri memiliki dua buah kemudi di samping kanan dan kiri buritan, seperti Pinisi. Ciri spesifik lainnya adalah buritan Palari yang berbentuk huruf V.",
   },
-  { id: "COL-19", title: "Kapal Miniatur Cokelat", filename: "IMG_20260806_114725.jpg.jpeg", primarySceneId: "S15" },
+  { id: "COL-19", title: "Kapal Miniatur Cokelat", filename: "IMG_20260806_114725.jpg.jpeg",
+  shortDescription: "Model kapal kayu kecil berwarna cokelat dengan layar krem.", primarySceneId: "S15" },
   // Media reassignment (audit pass): filename below reassigned from
   // COL-17's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the teal/red
   // dragon-prow canoe on the floor at S23), not COL-17's own boat. The
   // filename this record previously held (114740) was reassigned to
   // COL-39, which it actually depicts.
-  { id: "COL-20", title: "Perahu Merah", filename: "IMG_20260806_114659.jpg.jpeg", primarySceneId: "S23" },
-  { id: "COL-21", title: "Perahu Merah Putih", filename: "IMG_20260806_114746.jpg.jpeg", primarySceneId: "S11" },
+  { id: "COL-20", title: "Perahu Merah", filename: "IMG_20260806_114659.jpg.jpeg",
+  shortDescription: "Model perahu berlambung hijau dengan hiasan kepala naga berwarna merah-oranye di haluan.", primarySceneId: "S23" },
+  { id: "COL-21", title: "Perahu Merah Putih", filename: "IMG_20260806_114746.jpg.jpeg",
+  shortDescription: "Model perahu kecil berwarna merah dan putih di atas pedestal biru.", primarySceneId: "S11" },
   {
     id: "COL-22",
     title: "Perahu Cokelat Rangka",
@@ -193,17 +212,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // actually depict this collection's physical object (the curved brown
   // boat under the "Ikan Duyung dan Burung Tahoko" poster at S10), not
   // COL-08's own object.
-  { id: "COL-23", title: "Perahu Kuning Panjang", filename: "IMG_20260806_114504.jpg.jpeg", primarySceneId: "S10" },
+  { id: "COL-23", title: "Perahu Kuning Panjang", filename: "IMG_20260806_114504.jpg.jpeg",
+  shortDescription: "Model perahu panjang berbentuk melengkung berwarna kuning kecokelatan.", primarySceneId: "S10" },
   // Media reassignment (audit pass): filename below reassigned to COL-45,
   // which it actually depicts (the cross-shaped-sail galleon in a glass
   // case at S31). COL-24 has no placement in any scene (unreachable in
   // the tour, not in the QR canonical set), so falling back to the shared
   // placeholder here has no live impact.
-  { id: "COL-24", title: "Kapal Layar Putih", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-24", title: "Kapal Layar Putih", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model kapal layar berwarna putih. (Belum ada titik hotspot aktif di tur.)",},
   {
     id: "COL-25",
-    title: "Kapal Layar Salib",
+    title: "Perahu Kecil Biru Merah",
     filename: "IMG_20260806_114836.jpg.jpeg",
+    shortDescription: "Model perahu kecil berlambung biru dan merah.",
     // S19 is COL-25's ORIGINAL placement; its S18 row was added later
     // purely via cross-scene audit — see the "second placement for
     // COL-25" comment on that row below.
@@ -211,7 +233,7 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   },
   {
     id: "COL-26",
-    title: "Perahu Dayung Hitam",
+    title: "Perahu Naga Emas",
     // Media reassignment (audit pass): this record's original filename
     // (114840) was confirmed to actually depict COL-08's physical object
     // (the ship-in-bottle at S06), not this one — reassigned there. No
@@ -220,6 +242,7 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // back to the shared placeholder rather than keep showing the wrong
     // photo. Needs a real replacement photo of this object.
     filename: "IMG_20260806_114929.jpg.jpeg",
+    shortDescription: "Model perahu layar berwarna emas/kuning dengan hiasan kepala naga, dipajang di atas pedestal putih.",
     // S19 is COL-26's ORIGINAL placement; its S18/S20 rows were added
     // later purely via cross-scene audit — see their own "second"/"third
     // placement for COL-26" comments below.
@@ -229,12 +252,14 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     id: "COL-27",
     title: "Kapal Miniatur Putih",
     filename: "IMG_20260806_114853.jpg.jpeg",
+    shortDescription: "Model perahu kecil kayu cokelat keemasan dengan layar.",
     // S19 is COL-27's ORIGINAL placement; its S18 row was added later
     // purely via cross-scene audit — see the "second placement for
     // COL-27" comment on that row below.
     primarySceneId: "S19",
   },
-  { id: "COL-28", title: "Kapal Layar Putih Besar", filename: "IMG_20260806_114929.jpg.jpeg", primarySceneId: "S32" },
+  { id: "COL-28", title: "Kapal Layar Putih Besar", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model kapal kayu besar bertiang tiga dengan layar krem besar.", primarySceneId: "S32" },
   // COL-29/30/31: all 28 originally-supplied photos (COL-01..COL-28) are
   // now each assigned to at least one live placement, so these 3 new S20
   // objects can't reuse an unused id the way every prior addition in this
@@ -253,21 +278,29 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     description:
       "Perahu Lis-alis atau les-ales merupakan perahu tradisional dari Jawa Timur, tepatnya berasal dari Pulau Madura. Secara keseluruhan, bila dilihat dengan seksama, bagian moncongnya menyerupai ikan yang sedang menganga. Bagian moncong yang menjadi salah satu ciri khas ini disebut dengan antek, dantek, atau jabaran — merupakan terusan lunas yang berfungsi sebagai bumper. Berdasarkan catatan Sulaiman dalam bukunya berjudul Perahu Madura, Perahu Lis-alis ini biasa ditemukan di pelabuhan-pelabuhan sekitar bagian barat Pulau Madura.",
   },
-  { id: "COL-30", title: "Kapal Layar Putih Panjang", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-31", title: "Perahu Biru Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-30", title: "Kapal Layar Putih Panjang", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu panjang dengan layar tunggal berwarna krem.",},
+  { id: "COL-31", title: "Perahu Biru Kecil", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model kapal kecil di area yang sama dengan koleksi kapal bertiang tiga lain di ruang ini.",},
   // COL-32: 1 more new S20 object, same situation as COL-29/30/31 above —
   // no unused original id left, so a new record again (same placeholder
   // photo, per the same client-confirmed approach).
-  { id: "COL-32", title: "Perahu Cadik Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-32", title: "Perahu Cadik Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu cadik berlambung biru dan merah dengan layar putih.",},
   // COL-33: 1 new S23 object, same situation as COL-29..32 above.
-  { id: "COL-33", title: "Miniatur Perahu Kembar", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-33", title: "Miniatur Perahu Kembar", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Sepasang model perahu kembar berlambung kayu dengan layar krem.",},
   // COL-34: 1 new S25 object, same situation as COL-29..33 above.
-  { id: "COL-34", title: "Perahu Cadik Hias Warna", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-34", title: "Perahu Cadik Hias Warna", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu cadik dengan dayung dan layar krem berhias garis warna-warni (merah, kuning, biru).",},
   // COL-35/36: 2 new S26 objects, same situation as COL-29..34 above.
-  { id: "COL-35", title: "Kapal Layar Putih Besar Kedua", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-36", title: "Kapal Kayu Putih Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-35", title: "Kapal Layar Putih Besar Kedua", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model kapal kayu besar kedua dengan layar krem/putih, lambung kayu cokelat.",},
+  { id: "COL-36", title: "Kapal Kayu Putih Kecil", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model kapal kayu dengan beberapa tiang berhias atap kecil bergaya pagoda, layar krem.",},
   // COL-37/38/39: 3 new S28 objects, same situation as COL-29..36 above.
-  { id: "COL-37", title: "Perahu Hias Bendera Kertas", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-37", title: "Perahu Hias Bendera Kertas", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu dengan layar krem, dihias bendera dan payung kertas warna-warni di dekatnya.",},
   {
     id: "COL-38",
     title: "Kapal Layar Emas Besar",
@@ -283,10 +316,13 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // COL-20's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the red-roofed
   // boat on the dark bench at S28), not COL-20's own object.
-  { id: "COL-39", title: "Perahu Atap Merah", filename: "IMG_20260806_114740.jpg.jpeg" },
+  { id: "COL-39", title: "Perahu Atap Merah", filename: "IMG_20260806_114740.jpg.jpeg",
+  shortDescription: "Model perahu berlambung biru-merah dengan atap/kabin berwarna merah.",},
   // COL-40/41: 2 new S29 objects, same situation as COL-29..39 above.
-  { id: "COL-40", title: "Perahu Cokelat Danau Laut Tador", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-41", title: "Miniatur Perahu Vitrin", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-40", title: "Perahu Cokelat Danau Laut Tador", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu cokelat-oranye dengan dayung, tanpa atap.",},
+  { id: "COL-41", title: "Miniatur Perahu Vitrin", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kecil yang dipajang di dalam kotak vitrin kaca.",},
   // COL-42/43: 2 new S30 objects, same situation as COL-29..41 above.
   {
     id: "COL-42",
@@ -302,9 +338,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     description:
       "Bagan apung merupakan salah satu teknologi penangkapan ikan tradisional yang digunakan oleh masyarakat pesisir Indonesia. Alat tangkap ini berbentuk konstruksi terapung yang dilengkapi rangka penyangga, jaring, serta perlengkapan pendukung seperti lampu dan alat penggulung jaring. Struktur utamanya umumnya menggunakan kayu atau bambu yang disusun membentuk kerangka untuk menopang kegiatan penangkapan ikan di perairan.\n\nPengoperasian bagan apung menggunakan prinsip lift net atau jaring angkat dengan memanfaatkan cahaya lampu untuk menarik dan mengumpulkan ikan di sekitar area penangkapan. Setelah ikan berkumpul di bawah bagan, jaring diturunkan ke dalam air, kemudian diangkat kembali menggunakan mekanisme penggulung untuk memperoleh hasil tangkapan. Teknologi ini umumnya digunakan untuk menangkap ikan pelagis berukuran kecil, seperti ikan teri, ikan layang, ikan selar, dan ikan tembang.\n\nKeberadaan bagan apung mencerminkan pengetahuan dan keterampilan masyarakat pesisir dalam mengembangkan teknologi penangkapan ikan dengan memanfaatkan kondisi alam dan perilaku ikan. Selain menjadi sarana untuk memenuhi kebutuhan pangan, bagan apung juga memiliki peran dalam mendukung aktivitas ekonomi dan mata pencaharian masyarakat nelayan. Teknologi ini merepresentasikan hubungan erat antara kehidupan masyarakat pesisir, pengetahuan lokal, dan pemanfaatan sumber daya laut secara tradisional.",
   },
-  { id: "COL-43", title: "Rangka Perahu Cadik", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-43", title: "Rangka Perahu Cadik", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu gelap dengan tiga dayung panjang.",},
   // COL-44/45: 2 new S31 objects, same situation as COL-29..43 above.
-  { id: "COL-44", title: "Perahu Kuning Beungong Meulu", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-44", title: "Perahu Kuning Beungong Meulu", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu panjang ramping berwarna kuning dengan garis biru.",},
   // Media reassignment (audit pass): filename below reassigned from
   // COL-24's old record — confirmed via cross-scene visual comparison to
   // actually depict this collection's physical object (the cross-shaped-
@@ -328,17 +366,24 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // their actual hotspot. This makes the deep link work WITHOUT adding
   // either to the canonical 30-QR set (generate-qr.ts only reads
   // primarySceneId, untouched here).
-  { id: "COL-46", title: "Perahu Anyaman Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg", deepLinkSceneId: "S03" },
-  { id: "COL-47", title: "Perahu Anyaman Cokelat", filename: "IMG_20260806_114929.jpg.jpeg", deepLinkSceneId: "S03" },
+  { id: "COL-46", title: "Perahu Anyaman Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu rangka kayu polos berwarna abu-abu, tanpa layar.", deepLinkSceneId: "S03" },
+  { id: "COL-47", title: "Perahu Anyaman Cokelat", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu rangka kayu anyaman berwarna cokelat, tanpa layar.", deepLinkSceneId: "S03" },
   // COL-48: 1 new S02 object, same situation as COL-29..47 above.
-  { id: "COL-48", title: "Perahu Hitam Ramping", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-48", title: "Perahu Hitam Ramping", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu ramping berwarna gelap/hitam, tanpa layar.",},
   // COL-49: 1 more new S02 object, same situation as COL-29..48 above.
-  { id: "COL-49", title: "Perahu Kecil Cokelat Merah", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-49", title: "Perahu Kecil Cokelat Merah", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kecil berwarna cokelat kemerahan.",},
   // COL-50/51: 2 new S04 objects, same situation as COL-29..49 above.
-  { id: "COL-50", title: "Perahu Batu Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-51", title: "Perahu Anyaman Berduri", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-50", title: "Perahu Batu Abu-Abu", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu rangka kayu berwarna abu-abu kebiruan.",},
+  { id: "COL-51", title: "Perahu Anyaman Berduri", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu rangka kayu berwarna cokelat muda.",},
   // COL-52/53: 2 new S06 objects, same situation as COL-29..51 above.
-  { id: "COL-52", title: "Perahu Cadik Kayu Merah", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-52", title: "Perahu Cadik Kayu Merah", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu dengan dayung panjang dan aksen atap oranye-merah.",},
   {
     id: "COL-53",
     title: "Perahu Cadik Mungil",
@@ -352,21 +397,30 @@ const COLLECTION_RECORDS: ReadonlyArray<{
       "Perahu Tradisional Papua memiliki bentuk yang beragam, namun umumnya perahu tersebut memiliki penyeimbang yang disebut juga dengan cadik. Perahu bercadik ganda ini merupakan perahu tradisional masyarakat Biak — perahu yang lahir dari pengembangan teknologi maritim tradisional masyarakat pesisir Papua, yang menggunakan perahu ini sebagai kendaraan sehari-hari. Cadik ganda pada perahu berfungsi untuk menjaga kestabilan perahu ketika digunakan di perairan. Konstruksi dan penggunaan kayu pada perahu ini menunjukkan keterampilan masyarakat dalam mengolah kayu menjadi sarana transportasi laut.\n\nKeunikan perahu ini juga terlihat dari penggunaan dekorasi berwarna-warni pada bagian tepi badan kapal. Dekorasi ini melambangkan kekayaan ekspresi seni dalam tradisi maritim masyarakat Papua. Selain berfungsi sebagai sarana transportasi antar pulau, perahu ini juga mendukung aktivitas penangkapan ikan dan kehidupan masyarakat pesisir. Keberadaan perahu ini menjadi representasi hubungan erat antara pengetahuan lokal, keterampilan pembuatan perahu, dan kemampuan masyarakat dalam menyesuaikan teknologi maritim dengan karakteristik lingkungan kepulauan di Papua.",
   },
   // COL-54/55: 2 new S07 objects, same situation as COL-29..53 above.
-  { id: "COL-54", title: "Perahu Kuning Jingga", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-55", title: "Perahu Cadik Merah Tua", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-54", title: "Perahu Kuning Jingga", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu berwarna kuning keoranyean.",},
+  { id: "COL-55", title: "Perahu Cadik Merah Tua", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu cadik berwarna merah tua.",},
   // COL-56: 1 new S08 object, same situation as COL-29..55 above.
-  { id: "COL-56", title: "Perahu Layar Krem Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-56", title: "Perahu Layar Krem Kecil", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kecil dengan layar berwarna krem.",},
   // COL-57: 1 new S08 object, same situation as COL-29..56 above.
-  { id: "COL-57", title: "Perahu Layar Putih Panjang Kecil", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-57", title: "Perahu Layar Putih Panjang Kecil", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kecil dengan layar putih memanjang. (Belum ada titik hotspot aktif di tur.)",},
   // COL-58: 1 new S10 object, same situation as COL-29..57 above.
-  { id: "COL-58", title: "Perahu Layar Cokelat Kemerahan", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-58", title: "Perahu Layar Cokelat Kemerahan", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu dengan lambung cokelat kemerahan. (Belum ada titik hotspot aktif di tur.)",},
   // COL-59: 1 new S10 object, same situation as COL-29..58 above.
-  { id: "COL-59", title: "Perahu Layar Hijau", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-59", title: "Perahu Layar Hijau", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu dengan layar berwarna hijau. (Belum ada titik hotspot aktif di tur.)",},
   // COL-60/61: 2 new S12 objects, same situation as COL-29..59 above.
-  { id: "COL-60", title: "Perahu Layar Krem Kembar", filename: "IMG_20260806_114929.jpg.jpeg" },
-  { id: "COL-61", title: "Perahu Layar Krem Tunggal", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-60", title: "Perahu Layar Krem Kembar", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Sepasang model perahu kembar dengan layar krem. (Belum ada titik hotspot aktif di tur.)",},
+  { id: "COL-61", title: "Perahu Layar Krem Tunggal", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu tunggal dengan layar krem. (Belum ada titik hotspot aktif di tur.)",},
   // COL-62: 1 new S18 object, same situation as COL-29..61 above.
-  { id: "COL-62", title: "Perahu Cadik Merah Biru", filename: "IMG_20260806_114929.jpg.jpeg" },
+  { id: "COL-62", title: "Perahu Cadik Merah Biru", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu cadik kecil berwarna merah dan biru.",},
   // COL-63: 1 new S23 object (the large three-mast tall ship on its own
   // dedicated blue pedestal, yaw ~124 — distinct from S23's existing
   // COL-20/COL-33 placements, confirmed >100° apart live). Title is a
