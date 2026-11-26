@@ -108,13 +108,26 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // pattern. So COL-45 is the real Flor de la Mar match, not this
     // record. Title/description reverted to visual-only here; the full
     // Flor de la Mar text moved (back) to COL-45 below.
-    // PENDING: no verified document entry identifies this plain-sail ship
-    // yet — left as plain visual-only shortDescription, no `description`,
-    // rather than guess. Needs Master/dosen pembimbing's actual entry for
-    // this one if one exists among the remaining document items.
-    title: "Kapal Layar Krem Besar",
-    filename: "crop_S04_COL-02.jpg",
+    // Title + description fix (Master's explicit instruction, 2026-11-26):
+    // set to the same "Miniatur Kapal Flor de la Mar" title/description as
+    // COL-45 (S31). Flagged first — this record's own photo (plain,
+    // unmarked cream sails) does NOT match the document's Flor de la Mar
+    // reference photo (red Order-of-Christ cross on the sails), which is
+    // exactly the round-2 correction noted above. Master confirmed
+    // explicitly ("pokoknya samain") to apply the same text here anyway,
+    // not a visual re-match — same situation as COL-16/COL-63.
+    // Photo fix (Master's explicit instruction, 2026-11-26): `filename`
+    // also replaced with COL-45's own photo (the real client reference
+    // photo, red-cross sails) so the popup image now matches the text.
+    // `shortDescription` below still describes the OLD plain-sail crop
+    // ("tanpa motif") — left as-is since Master only asked for the photo,
+    // but it now contradicts the new photo; flagged for Master to confirm
+    // whether it should also be updated to match COL-45's.
+    title: "Miniatur Kapal Flor de la Mar",
+    filename: "IMG_20260806_114828.jpg.jpeg",
     shortDescription: "Model kapal kayu bertiang tiga dengan layar krem polos (tanpa motif), lambung kayu cokelat besar.",
+    description:
+      "Flor de la Mar, yang artinya 'Bunga Laut', adalah kapal carrack tiga tiang seberat 400 ton yang tenggelam pada tahun 1511 saat mengangkut muatan harta yang besar untuk raja Portugal. Kapal carrack adalah kapal laut berukuran besar dengan konstruksi carvel: cukup besar untuk tetap stabil di laut yang berat dan perjalanan jauh.\n\nFlor de la Mar dibangun di Lisbon pada tahun 1502 untuk digunakan oleh Armada India Portugis guna mengantar pasukan, pejabat, misionaris, dan pemukim antara Eropa dan Asia, selain juga terlibat dalam perdagangan rempah untuk dijual di pasar Eropa. Kapal ini panjangnya sekitar 36 meter, dioperasikan oleh kru sekitar 500 pelaut, serta dilengkapi dengan 50 meriam.\n\nFlor de la Mar memulai pelayaran perdananya pada 1502 di bawah komando Estevao da Gama, seorang navigator dan penjelajah Portugis yang dikenal karena penemuannya terhadap pulau Trindade dan Martim Vaz (di Brazil). Pada tahun 1510, kapal ini mendukung penaklukan Goa, lalu Malaka pada 1511. Setelah jatuhnya Malaka, Sultan terakhir, Mahmud Syah, melarikan diri menyeberangi Semenanjung Melayu ke Pahang di pantai timur, dan mencoba sia-sia mendapatkan bantuan dari Cina.\n\nOrang Portugis mengumpulkan kekayaan dari istana Sultan dan memuatnya ke Flor de la Mar untuk dibawa ke istana Raja Manuel I di Lisbon. Beberapa sumber juga melaporkan bahwa kapal ini membawa hadiah dari Raja Siam untuk Manuel, beserta harta pribadi Albuquerque (termasuk gelang Raajah Sabandar), menjadikan kargonya salah satu harta terbesar yang pernah dikumpulkan angkatan laut Portugis. Saat berlayar di sepanjang pesisir Pulau Sumatra di Selat Malaka, kapal ini tersambar badai dan karam di beberapa karang. Sebagian besar awak meninggal, meskipun Albuquerque berhasil selamat dengan menggunakan rakit darurat.",
     // S04 is COL-02's ORIGINAL placement (F56 — direct client request); its
     // S03/S05 rows in DEV_COLLECTION_PLACEMENTS were added later purely via
     // cross-scene audit (F55/F58), so S04 is the genuine primary location.
@@ -223,15 +236,19 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // existing plain visual-only text rather than guessing a name.
     // Cropped directly from the live panorama (same convention as
     // COL-19/36/37/38/42/43/67/69/70/71).
-    title: "Perahu Layar Cokelat",
-    filename: "crop_S07_COL-09.jpg",
+    // Title + photo + description fix (Master's explicit instruction,
+    // 2026-11-26): set to the same "Kapal Amsterdam" title/photo/
+    // description as COL-38 (S28). Flagged first — the comment above (and
+    // COL-38's own comment) explicitly states this was checked via direct
+    // crop comparison and confirmed to be a DIFFERENT physical ship/room
+    // from COL-38. Master confirmed explicitly to apply the same output
+    // here anyway, same situation as COL-16/COL-63 and COL-02/COL-45 — not
+    // a visual re-match.
+    title: "Kapal Amsterdam",
+    filename: "crop_S28_COL-38.jpg",
     shortDescription: "Model kapal kayu bertiang tiga dengan layar krem, lambung kayu cokelat.",
-    // `description` (Master's direction, 2026-11-25): same plain visual-
-    // only text as `shortDescription` above, filled in so the Full-state
-    // popup shows something instead of the "awaiting curator validation"
-    // placeholder.
     description:
-      "Model kapal kayu bertiang tiga dengan layar krem, lambung kayu cokelat.",
+      "Miniatur kapal VOC ini menggambarkan kekuatan armada perdagangan Eropa yang melakukan pelayaran dari Amsterdam menuju Batavia. Kapal-kapal Eropa memiliki karakteristik lambung tebal dengan konstruksi papan berlapis. Tiga tiang utama dan layar persegi merupakan karakteristik yang ditampilkan pada miniatur kapal Eropa dalam koleksi Museum Bahari. Ornamen pada bagian buritan memiliki fungsi sebagai identitas dan simbol perdagangan.\n\nKehadiran miniatur kapal Eropa bersama miniatur kapal tradisional nusantara menggambarkan pertemuan teknologi maritim barat dan timur di pelabuhan Batavia.",
     // S07 is COL-09's ORIGINAL placement (direct client request); its S08
     // row was added later purely via cross-scene audit — see the
     // "second placement for COL-09" comment on that row below.
@@ -329,7 +346,16 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   shortDescription: "Model perahu kayu berlambung biru dengan layar krem dan dayung di kedua sisi.", primarySceneId: "S12" },
   {
     id: "COL-16",
-    title: "Perahu Layar Putih",
+    // Title + description fix (Master's explicit instruction, 2026-11-25):
+    // set to the same "Seheboeter Oranje Nassau" title/description as
+    // COL-63 (S23). Flagged first — this record's own prior audit comment
+    // below states it was checked against all 28 client photos (which
+    // includes the Oranje Nassau photo) and found no match, and COL-63's
+    // S23 placement already carries a strong, specific match to that same
+    // document photo — so this applies the same document entry to a
+    // second, physically distinct ship (different scene/pedestal from
+    // COL-63) on Master's explicit confirmation, not a visual re-match.
+    title: "Seheboeter Oranje Nassau",
     // Photo fix (audit pass, 2026-11-25): the old filename (114643) was
     // actually a small white outrigger jukung-style boat with a
     // fish-shaped bow, displayed in front of a Bali-map poster — a
@@ -343,7 +369,8 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // crop-from-live-panorama convention, this is a crop taken directly
     // from S12's own panorama at this collection's own coordinates.
     filename: "crop_S12_COL-16.jpg",
-    shortDescription: "Model kapal kayu bertiang tiga besar dengan layar krem, lambung kayu cokelat.",
+    description:
+      "Seheboeter Oranje Nassau adalah nama kapal Belanda yang datang ke Desa Lonthoir, Banda Neira, pada tahun 1614. Dalam hikayat Banda Lonthoir, kapal ini datang untuk membeli daun pala dan menjadi bagian dari awal hubungan dagang dengan masyarakat Lonthoir.\n\nHubungan keduanya pada awalnya berlangsung baik — masyarakat Lonthoir menerima kedatangan Belanda dan berinteraksi dalam kegiatan perdagangan. Namun, hubungan itu kemudian memburuk setelah terjadi perselisihan dan serangan. Konflik berkembang menjadi peperangan, sebelum akhirnya para pemimpin Lonthoir dan Belanda kembali berunding dan menjalin hubungan untuk menghadapi Portugis.\n\nSetelah Portugis meninggalkan Banda, Belanda membangun Benteng Nassau di Banda Neira, di atas bekas fondasi benteng Portugis. Nama Benteng Nassau diambil dari nama kapal Oranje Nassau, dan peninggalannya masih dapat dikunjungi hingga kini. Model kapal ini dibuat berdasarkan gambar ilustrasi dalam Hikayat Banda Lonthoir yang menggambarkan penampakan kapal tersebut.",
     // S12 is COL-16's ORIGINAL placement; its S14 row was added later
     // purely via cross-scene audit — see the "second placement for
     // COL-16" comment on that row below.
@@ -581,9 +608,22 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   },
   {
     id: "COL-27",
-    title: "Kapal Miniatur Putih",
-    filename: "IMG_20260806_114853.jpg.jpeg",
-    shortDescription: "Model perahu kecil kayu cokelat keemasan dengan layar.",
+    // Title + photo + description fix (Master's explicit instruction,
+    // 2026-11-27): set to the same "Kapal Miniatur Cokelat" output as
+    // COL-19 (S15). Flagged first — a crop at this record's own S18/S19
+    // coordinates shows a small boat on its own dark-wood crate base in a
+    // hallway corridor, no matching poster — a different physical setup
+    // from COL-19's boat (white pedestal, "Pandai Besi, Ikan Gabus, dan
+    // Laron" poster, S15). Master confirmed explicitly to apply the same
+    // output here anyway, same situation as the earlier forced-duplicate
+    // cases this session (COL-16/COL-63, COL-02/COL-45, COL-09/COL-38,
+    // COL-64/COL-11, COL-65-66/COL-21-24, COL-33/COL-24, COL-31/COL-63).
+    // This record already shares one id across both S18 and S19 (see the
+    // original comment below), so this single edit updates both scenes at
+    // once, matching Master's "outputnya harus sama" for both.
+    title: "Kapal Miniatur Cokelat",
+    filename: "crop_S15_COL-19.jpg",
+    shortDescription: "Model kapal kayu kecil berwarna cokelat dengan layar krem.",
     // S19 is COL-27's ORIGINAL placement; its S18 row was added later
     // purely via cross-scene audit — see the "second placement for
     // COL-27" comment on that row below.
@@ -600,7 +640,12 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // these specific objects is supplied.
   {
     id: "COL-29",
-    title: "Kapal Layar Kuning Hias",
+    // Title fix (Master's report, 2026-11-27): the old "Kapal Layar Kuning
+    // Hias" title was just a generic placeholder dev title, left over from
+    // before the real client description (below) was matched to this
+    // record. That description's own name for this boat is "Perahu
+    // Lis-alis" (also called "Les-ales") — updated the title to match.
+    title: "Perahu Lis-alis",
     // Photo fix (Master's report, 2026-11-25): `filename` was still the
     // shared placeholder (a large multi-mast tall ship, IMG_...114929) —
     // in the UI's card/thumbnail crop this showed mostly its pale sails
@@ -626,10 +671,29 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     description:
       "Perahu Lis-alis atau les-ales merupakan perahu tradisional dari Jawa Timur, tepatnya berasal dari Pulau Madura. Secara keseluruhan, bila dilihat dengan seksama, bagian moncongnya menyerupai ikan yang sedang menganga. Bagian moncong yang menjadi salah satu ciri khas ini disebut dengan antek, dantek, atau jabaran — merupakan terusan lunas yang berfungsi sebagai bumper. Berdasarkan catatan Sulaiman dalam bukunya berjudul Perahu Madura, Perahu Lis-alis ini biasa ditemukan di pelabuhan-pelabuhan sekitar bagian barat Pulau Madura.",
   },
-  { id: "COL-30", title: "Kapal Layar Putih Panjang", filename: "IMG_20260806_114929.jpg.jpeg",
-  shortDescription: "Model perahu kayu panjang dengan layar tunggal berwarna krem.",},
-  { id: "COL-31", title: "Perahu Biru Kecil", filename: "IMG_20260806_114929.jpg.jpeg",
-  shortDescription: "Model kapal kecil di area yang sama dengan koleksi kapal bertiang tiga lain di ruang ini.",},
+  // Title + photo + description fix (Master's explicit instruction,
+  // 2026-11-27): set to the same "Kapal Miniatur Cokelat" output as
+  // COL-19/COL-27 (S15/S18/S19). Flagged first — a crop at this record's
+  // own S20 coordinates shows a strikingly similar boat (same hull shape,
+  // same cream triangular sail, white base) but in a different room (a
+  // different wall poster, a side table with other ship models nearby —
+  // not COL-19's "Pandai Besi, Ikan Gabus, dan Laron" poster). Master
+  // confirmed explicitly to apply the same output here anyway, same
+  // situation as the earlier forced-duplicate cases this session.
+  { id: "COL-30", title: "Kapal Miniatur Cokelat", filename: "crop_S15_COL-19.jpg",
+  shortDescription: "Model kapal kayu kecil berwarna cokelat dengan layar krem.",},
+  // Title + photo + description fix (Master's explicit instruction,
+  // 2026-11-26): set to the same "Seheboeter Oranje Nassau" output as
+  // COL-63 (S23). Flagged first — this record's own prior description
+  // ("kapal kecil", a small boat, explicitly distinct from the other
+  // three-mast ships in this room) directly contradicts COL-63, which is
+  // itself a large three-mast ship — a size/class mismatch, not a visual
+  // re-match. Master confirmed explicitly to apply the same output here
+  // anyway, same situation as COL-16/COL-63, COL-02/COL-45, COL-09/
+  // COL-38, COL-64/COL-11, COL-65-66/COL-21-24, and COL-33/COL-24.
+  { id: "COL-31", title: "Seheboeter Oranje Nassau", filename: "crop_S23_COL-63.jpg",
+  description:
+    "Seheboeter Oranje Nassau adalah nama kapal Belanda yang datang ke Desa Lonthoir, Banda Neira, pada tahun 1614. Dalam hikayat Banda Lonthoir, kapal ini datang untuk membeli daun pala dan menjadi bagian dari awal hubungan dagang dengan masyarakat Lonthoir.\n\nHubungan keduanya pada awalnya berlangsung baik — masyarakat Lonthoir menerima kedatangan Belanda dan berinteraksi dalam kegiatan perdagangan. Namun, hubungan itu kemudian memburuk setelah terjadi perselisihan dan serangan. Konflik berkembang menjadi peperangan, sebelum akhirnya para pemimpin Lonthoir dan Belanda kembali berunding dan menjalin hubungan untuk menghadapi Portugis.\n\nSetelah Portugis meninggalkan Banda, Belanda membangun Benteng Nassau di Banda Neira, di atas bekas fondasi benteng Portugis. Nama Benteng Nassau diambil dari nama kapal Oranje Nassau, dan peninggalannya masih dapat dikunjungi hingga kini. Model kapal ini dibuat berdasarkan gambar ilustrasi dalam Hikayat Banda Lonthoir yang menggambarkan penampakan kapal tersebut.",},
   // Photo fix (Master's report, 2026-11-25): `filename` was still the
   // shared placeholder (the large multi-mast tall ship, IMG_...114929) —
   // title/description didn't match what's actually at this hotspot's
@@ -655,9 +719,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // are flagged to Master separately — not touched here, pending his check.
   { id: "COL-32", title: "Perahu Cadik Putih Merah", filename: "crop_S20_COL-32.jpg",
   shortDescription: "Model perahu cadik (jukung) berlambung putih dengan aksen merah, biru, dan kuning pada penyangga dan tepi lambung, serta layar berwarna putih krem.",},
-  // COL-33: 1 new S23 object, same situation as COL-29..32 above.
-  { id: "COL-33", title: "Miniatur Perahu Kembar", filename: "IMG_20260806_114929.jpg.jpeg",
-  shortDescription: "Sepasang model perahu kembar berlambung kayu dengan layar krem.",},
+  // Title + photo + description fix (Master's explicit instruction,
+  // 2026-11-26): set to the same "Jung Anyaman Cokelat" output as COL-24
+  // (S11). Flagged first — a crop at this record's own coordinates (S23,
+  // yaw 17.47/pitch -2.0) shows a different physical setup: a pair of
+  // small twin boats with cream sails fully raised, on their own blue
+  // pedestal, in a different room (wood-beam ceiling, different wall
+  // posters) from COL-24's S11 pedestal. Master confirmed explicitly to
+  // apply the same output here anyway, same situation as COL-16/COL-63,
+  // COL-02/COL-45, COL-09/COL-38, COL-64/COL-11, and COL-65-66/COL-21-24 —
+  // not a visual re-match.
+  { id: "COL-33", title: "Jung Anyaman Cokelat", filename: "crop_S11_COL-24.jpg",
+  shortDescription: "Model kapal jung berlambung anyaman cokelat tua dengan haluan berbentuk kepala naga dan dua layar bilah bambu berwarna krem, di atas pedestal biru berdampingan dengan perahu hias merah-hijau di sebelahnya.",},
   // Photo + description fix (Master's report, 2026-11-25): `filename` was
   // still the shared placeholder (114929). Confirmed the real object via
   // the live panorama at this record's own coordinates (S25 = panorama
@@ -683,8 +756,19 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   { id: "COL-34", title: "Perahu Hias Warna", filename: "crop_S25_COL-34.jpg",
   shortDescription: "Model perahu kayu berlambung bermotif gelombang warna-warni (biru, kuning, oranye, merah), berlayar krem dengan tiang bergaris merah-kuning-hitam, dan hiasan buritan berbentuk kipas merah bermotif bunga/burung putih.",},
   // COL-35/36: 2 new S26 objects, same situation as COL-29..34 above.
-  { id: "COL-35", title: "Kapal Layar Putih Besar Kedua", filename: "IMG_20260806_114929.jpg.jpeg",
-  shortDescription: "Model kapal kayu besar kedua dengan layar krem/putih, lambung kayu cokelat.",},
+  // Title + photo + description fix (Master's instruction, 2026-11-26):
+  // made to match COL-11 (S08) word-for-word. Checked FIRST via direct
+  // crop comparison at this record's own coordinates (S26 = panorama
+  // 30_365_371.jpg, yaw 95.51/pitch -19.94) against COL-11's S08 crop
+  // (yaw 57.4/pitch -12.18) — same hull gunport pattern, same multi-
+  // batten junk-style sails, same blue rectangular pedestal: genuine same
+  // physical object seen from two scenes, same handling as the
+  // COL-05/COL-43/COL-52 trio, NOT a forced duplicate. COL-11 itself still
+  // has no confirmed-correct photo of its own (see its own comment above)
+  // and falls back to the shared placeholder, so this inherits that same
+  // placeholder rather than a real crop — matches "outputnya harus sama".
+  { id: "COL-35", title: "Perahu Layar Putih Merah", filename: "IMG_20260806_114929.jpg.jpeg",
+  shortDescription: "Model perahu kayu dengan layar berwarna krem keputihan.",},
   // Photo fix (Master's report, 2026-11-25): `filename` was still the
   // shared placeholder (114929) — title/shortDescription already matched
   // what's actually there, confirmed by cropping the live panorama at
@@ -762,8 +846,23 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // needs (see COL-12/20/29/32/34), centered on the hull+oars.
   { id: "COL-40", title: "Perahu Cokelat Danau Laut Tador", officialName: "Perahu Jaloe Kayoeh", filename: "crop_S29_COL-40.jpg",
   shortDescription: "Model perahu kayu cokelat-oranye dengan dayung, tanpa atap.",},
-  { id: "COL-41", title: "Miniatur Perahu Vitrin", filename: "IMG_20260806_114929.jpg.jpeg",
-  shortDescription: "Model perahu kecil yang dipajang di dalam kotak vitrin kaca.",},
+  // Content + placement fix (Master's instruction, 2026-11-26): this
+  // record's hotspot at S29 was sitting on the wrong object (the oar-rigged
+  // boat case next to it, not the actual glass-bottle ship). Confirmed via
+  // a tight crop of the live panorama centered at the corrected yaw/pitch
+  // below — it shows a clear glass bottle with a small multi-masted ship
+  // model inside, on a wooden stand, matching COL-08's own real photo
+  // (IMG_20260806_114840, "Kapal dalam Botol") exactly in style/shape. This
+  // S29 vitrine and COL-08's S06 display are the same object/display type
+  // (a bottle-ship), so title/filename/description are set to match COL-08
+  // word-for-word per Master's instruction, same handling as the
+  // COL-05/COL-43/COL-52 trio. Old generic placeholder title/shortDescription
+  // kept as the F4 fallback.
+  { id: "COL-41", title: "Perahu Cokelat Panjang", filename: "IMG_20260806_114840.jpg.jpeg",
+  shortDescription: "Model perahu kayu memanjang berwarna cokelat.",
+  officialName: "Kapal dalam Botol",
+  officialDescription:
+    "Koleksi ini dibuat pada 2026 oleh Gerry Murphy, perajin asal Portlaoise, Irlandia. Miniatur ini menggambarkan barque bertiang empat, kapal niaga yang menghubungkan Eropa dan Asia pada masa pelayaran kolonial. Koleksi ini menjadi simbol hubungan sejarah maritim serta pengalaman kolonial antara Irlandia dan Indonesia.\n\nHibah dari Kedutaan Besar Irlandia di Jakarta, 2026.",},
   // COL-42/43: 2 new S30 objects, same situation as COL-29..41 above.
   // Photo + title fix (Master's report, 2026-11-25): `filename` was still
   // the shared placeholder (114929). Confirmed the real object via the
@@ -786,7 +885,10 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // `h-26` box needs, centered on the frame hull + cabin box.
   {
     id: "COL-42",
-    title: "Bagan Apung",
+    // Title fix (Master's report, 2026-11-25): the client document's own
+    // "Nama Koleksi" for this entry is "Perahu Bagan Apung" (not the bare
+    // "Bagan Apung" dev title) — updated to match.
+    title: "Perahu Bagan Apung",
     filename: "crop_S30_COL-42.jpg",
     // Description supplied by client (dosen pembimbing) — matched to this
     // record's placement (S30, blue pedestal, near "Danau Laut Tador"
@@ -810,8 +912,18 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // convention as COL-19/36/37/42/67/69/71), tightened to the ~3.9:1
   // ratio CollectionDetail's `h-26` box needs. No officialName/
   // officialDescription: no legible placard visible at this angle.
-  { id: "COL-43", title: "Rangka Perahu Cadik", filename: "crop_S30_COL-43.jpg",
-  shortDescription: "Model perahu kayu gelap dengan tiga dayung panjang.",},
+  // Photo fix (Master's instruction, 2026-11-26): `filename` replaced with
+  // COL-05's own real client photo (`114836`, S05) — direct visual
+  // comparison confirms it's the exact same physical boat (same dark
+  // hull, same 3 crossed oars, same wooden stand) as this record's S30
+  // panorama crop, not just a similar style. Genuine photo match, not a
+  // forced duplicate like COL-16/COL-63 or COL-02/COL-45.
+  // Title + shortDescription fix (Master's instruction, 2026-11-26): made
+  // to match COL-05 word-for-word too, same handling as COL-52 — all
+  // three (COL-05/COL-43/COL-52) are now confirmed/treated as the same
+  // object across S05/S06/S30 and show an identical result.
+  { id: "COL-43", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114836.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",},
   // COL-44/45: 2 new S31 objects, same situation as COL-29..43 above.
   // Photo fix (Master's report, 2026-11-25): `filename` was still the
   // shared placeholder (114929). Confirmed the real object via the live
@@ -902,8 +1014,13 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // the already-confirmed real photos instead of duplicating new crops
   // (cross-scene-duplicate convention, same handling as COL-57/COL-10
   // elsewhere in this file).
-  { id: "COL-52", title: "Perahu Cadik Kayu Merah", filename: "IMG_20260806_114836.jpg.jpeg",
-  shortDescription: "Model perahu kayu dengan dayung panjang dan aksen atap oranye-merah.",},
+  // Title + shortDescription fix (Master's instruction, 2026-11-26): made
+  // to match COL-05 word-for-word — this record's own comment above
+  // already established COL-52/COL-05 are the same physical boat seen
+  // from S06 vs S05, and the photo was already shared; text now matches
+  // too so both scenes show an identical result for the same object.
+  { id: "COL-52", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114836.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",},
   {
     id: "COL-53",
     // Reassigned from the placeholder to `IMG_20260806_114420` (see the
@@ -1019,7 +1136,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // left) — new record rather than reusing an already-used id.
   {
     id: "COL-63",
-    title: "Kapal Layar Besar Bertiang Tiga",
+    // Title fix (Master's report, 2026-11-25): the client document's own
+    // "Nama Koleksi" for this entry is "Seheboeter Oranje Nassau" (the
+    // description below was already this entry's verbatim text) — updated
+    // to match, replacing the old plain physical-description dev title.
+    title: "Seheboeter Oranje Nassau",
     // Photo fix (Master's report, 2026-11-25): `filename` was still the
     // shared placeholder (114929). Checked against the client document's
     // item #7 "Kapal Amsterdam" (same VOC description already used for
@@ -1027,10 +1148,9 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // pedestal in front of the "Kisah Pulau Venue" poster (S28), while
     // this record's object sits on its own BLUE pedestal (S23) with no
     // matching poster — a different physical specimen, same situation as
-    // COL-09 vs COL-38. No separate document entry found for this blue-
-    // pedestal ship, so title/description below are left as the existing
-    // dev-matched "Seheboeter Oranje Nassau" text (unchanged). Cropped
-    // directly from the live panorama at this record's own coordinates
+    // COL-09 vs COL-38. This record's own document entry (confirmed above)
+    // is the correct match. Cropped directly from the live panorama at
+    // this record's own coordinates
     // (S23 = panorama 27_344_350.jpg per SCENE_ASSET_FILENAMES, yaw
     // 123.87/pitch -16) — same convention as COL-09/19/22/36/37/38/42/43/
     // 67/69/70/71.
@@ -1058,9 +1178,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // already-used id.
   {
     id: "COL-64",
-    title: "Kapal Layar Putih",
+    // Title + description fix (Master's explicit instruction, 2026-11-26):
+    // set to the same "Perahu Layar Putih Merah" title/shortDescription as
+    // COL-11 (S08). Flagged first — this record's own comment above states
+    // a prior audit confirmed COL-35 does NOT appear in S25's panorama
+    // (ruled out as a different object), and COL-35 was separately
+    // confirmed (2026-11-26) to be the SAME physical object as COL-11 — so
+    // by that same audit, COL-64 is likely a DIFFERENT physical boat from
+    // COL-11 too, just a visually similar single-mast/blue-pedestal style.
+    // Master confirmed explicitly to apply the same output here anyway,
+    // same situation as COL-16/COL-63, COL-02/COL-45, and COL-09/COL-38 —
+    // not a visual re-match.
+    title: "Perahu Layar Putih Merah",
     filename: "IMG_20260806_114929.jpg.jpeg",
-    shortDescription: "Model kapal kayu bertiang satu dengan layar putih, dipajang di atas pedestal biru.",
+    shortDescription: "Model perahu kayu dengan layar berwarna krem keputihan.",
     // QR 31-final set (client selection) — S25 is its only placement.
     primarySceneId: "S25",
   },
@@ -1075,15 +1206,30 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // new records rather than reusing already-used ids.
   {
     id: "COL-65",
-    title: "Kapal Layar Miniatur 1",
-    filename: "IMG_20260806_114929.jpg.jpeg",
-    shortDescription: "Model kapal kayu kecil dengan layar bilah putih dan lambung berwarna, di atas pedestal biru.",
+    // Title + photo + description fix (Master's explicit instruction,
+    // 2026-11-26): set to the same "Perahu Hias Merah Hijau" output as
+    // COL-21 (S11). Flagged first — a direct crop comparison at this
+    // record's own coordinates (S25, yaw 127.75/pitch -14.88) against
+    // COL-21's S11 crop (yaw 154.73/pitch -18.87) shows a different
+    // physical object: COL-21's pair has bare masts (no sails raised) in
+    // front of a large blue map banner, while this S25 pair has cream
+    // batten sails fully raised in front of a brown "Laut, Ibu Para
+    // Nelayan di Lamalera" poster — different room, different rigging
+    // state. Master confirmed explicitly to apply the same output here
+    // anyway, same situation as COL-16/COL-63, COL-02/COL-45, COL-09/
+    // COL-38, and COL-64/COL-11 — not a visual re-match.
+    title: "Perahu Hias Merah Hijau",
+    filename: "crop_S11_COL-21.jpg",
+    shortDescription: "Model perahu hias berwarna merah, hijau, dan emas dengan kabin putih kecil dan layar bilah bambu, di atas pedestal biru berdampingan dengan perahu jung anyaman di sebelahnya.",
   },
   {
     id: "COL-66",
-    title: "Kapal Layar Miniatur 2",
-    filename: "IMG_20260806_114929.jpg.jpeg",
-    shortDescription: "Model kapal kayu kecil dengan layar bilah putih dan lambung cokelat, di atas pedestal biru.",
+    // Title + photo + description fix (Master's explicit instruction,
+    // 2026-11-26): set to the same "Jung Anyaman Cokelat" output as
+    // COL-24 (S11), same flagged situation and override as COL-65 above.
+    title: "Jung Anyaman Cokelat",
+    filename: "crop_S11_COL-24.jpg",
+    shortDescription: "Model kapal jung berlambung anyaman cokelat tua dengan haluan berbentuk kepala naga dan dua layar bilah bambu berwarna krem, di atas pedestal biru berdampingan dengan perahu hias merah-hijau di sebelahnya.",
   },
   // COL-67/68: 2 new S29 objects, found via a live 360° scan of S29 away
   // from its own default landing (yaw 56.32, untouched). Checked against
@@ -2106,7 +2252,13 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // hull, verified against a cropped/zoomed screenshot showing the marker
   // on the object itself, not floating in the gap that caused the
   // original removal above.
-  { sceneId: "S08", collectionId: "COL-56", yaw: 133.56, pitch: -6.33 },
+  // Hotspot removed (Master's report, 2026-11-26): this S08 placement
+  // (COL-56, yaw 133.56/pitch -6.33 — small cream-sail boat next to the
+  // decorative pole/vase, confirmed via a tight crop at these coordinates)
+  // was the extra dot Master wanted gone from this view. COL-56's own
+  // record (title "Perahu Layar Krem Kecil") is left untouched in
+  // DEV_COLLECTIONS above — only this one S08 marker is removed, so the
+  // record stays available to reassign elsewhere later if needed.
   // Client pointed at 1 more view in S08 — a small wooden sailboat model
   // (cream/tan sail, blue-striped hull) on its own tall white cube
   // pedestal, next to a floor-standing AC unit and in front of a barred
@@ -2554,7 +2706,12 @@ const DEV_COLLECTION_PLACEMENTS: CollectionPlacement[] = [
   // (no unused original id left) — added COL-40/41 as new records rather
   // than reusing already-used ids.
   { sceneId: "S29", collectionId: "COL-40", yaw: 1.6, pitch: -18.6 },
-  { sceneId: "S29", collectionId: "COL-41", yaw: 118.78, pitch: -9.13 },
+  // Position fix (Master's report, 2026-11-26): old yaw/pitch (118.78/-9.13)
+  // landed on the oar-rigged boat case behind/above this object, not the
+  // glass-bottle ship itself. Re-centered via a tight crop sweep of the live
+  // panorama (33_386_392.jpg) — this yaw/pitch now centers squarely on the
+  // bottle-ship vitrine on its own white pedestal in the foreground.
+  { sceneId: "S29", collectionId: "COL-41", yaw: 120.5, pitch: -19.5 },
   // Client pointed at 2 more views in S29, both requiring a scan away from
   // its own default landing (yaw 56.32, untouched) and away from COL-40/41
   // above (>45° apart from each, different objects/pedestals entirely):

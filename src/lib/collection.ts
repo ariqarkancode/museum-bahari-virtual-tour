@@ -14,11 +14,17 @@ export function getCollectionDisplayTitle(collection: Collection): string {
 
 /**
  * Same preference order for the description: curator-approved text first,
- * then the development description, `undefined` if neither exists.
- * Callers must handle the `undefined` case explicitly (hide the block, or
- * show a neutral "awaiting curator validation" note) — never invent text
- * here.
+ * then the development description, then the one-line visual-only
+ * `shortDescription` (Master's direction, 2026-11-25 — most collections
+ * only ever had `shortDescription` filled in, so the Full-state popup
+ * was showing the "awaiting curator validation" placeholder for nearly
+ * every collection even though a plain visual line already existed;
+ * falling back here fixes all of them at once instead of duplicating
+ * text into `description` record-by-record). `undefined` only if none of
+ * the three exist. Callers must still handle the `undefined` case
+ * explicitly (hide the block, or show the neutral placeholder) — never
+ * invent text here.
  */
 export function getCollectionDisplayDescription(collection: Collection): string | undefined {
-  return collection.officialDescription ?? collection.description;
+  return collection.officialDescription ?? collection.description ?? collection.shortDescription;
 }
