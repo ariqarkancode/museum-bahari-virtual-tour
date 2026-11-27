@@ -119,13 +119,13 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // Photo fix (Master's explicit instruction, 2026-11-26): `filename`
     // also replaced with COL-45's own photo (the real client reference
     // photo, red-cross sails) so the popup image now matches the text.
-    // `shortDescription` below still describes the OLD plain-sail crop
-    // ("tanpa motif") — left as-is since Master only asked for the photo,
-    // but it now contradicts the new photo; flagged for Master to confirm
-    // whether it should also be updated to match COL-45's.
+    // `shortDescription` fix (Master's confirmation, 2026-11-27): was still
+    // describing the OLD plain-sail crop ("tanpa motif"), contradicting the
+    // red-cross photo above — updated to the exact same text as COL-45's
+    // own `shortDescription`, since both records now show the same photo.
     title: "Miniatur Kapal Flor de la Mar",
     filename: "IMG_20260806_114828.jpg.jpeg",
-    shortDescription: "Model kapal kayu bertiang tiga dengan layar krem polos (tanpa motif), lambung kayu cokelat besar.",
+    shortDescription: "Model kapal kayu bertiang tiga dengan layar krem bersalib merah, lambung kayu cokelat besar.",
     description:
       "Flor de la Mar, yang artinya 'Bunga Laut', adalah kapal carrack tiga tiang seberat 400 ton yang tenggelam pada tahun 1511 saat mengangkut muatan harta yang besar untuk raja Portugal. Kapal carrack adalah kapal laut berukuran besar dengan konstruksi carvel: cukup besar untuk tetap stabil di laut yang berat dan perjalanan jauh.\n\nFlor de la Mar dibangun di Lisbon pada tahun 1502 untuk digunakan oleh Armada India Portugis guna mengantar pasukan, pejabat, misionaris, dan pemukim antara Eropa dan Asia, selain juga terlibat dalam perdagangan rempah untuk dijual di pasar Eropa. Kapal ini panjangnya sekitar 36 meter, dioperasikan oleh kru sekitar 500 pelaut, serta dilengkapi dengan 50 meriam.\n\nFlor de la Mar memulai pelayaran perdananya pada 1502 di bawah komando Estevao da Gama, seorang navigator dan penjelajah Portugis yang dikenal karena penemuannya terhadap pulau Trindade dan Martim Vaz (di Brazil). Pada tahun 1510, kapal ini mendukung penaklukan Goa, lalu Malaka pada 1511. Setelah jatuhnya Malaka, Sultan terakhir, Mahmud Syah, melarikan diri menyeberangi Semenanjung Melayu ke Pahang di pantai timur, dan mencoba sia-sia mendapatkan bantuan dari Cina.\n\nOrang Portugis mengumpulkan kekayaan dari istana Sultan dan memuatnya ke Flor de la Mar untuk dibawa ke istana Raja Manuel I di Lisbon. Beberapa sumber juga melaporkan bahwa kapal ini membawa hadiah dari Raja Siam untuk Manuel, beserta harta pribadi Albuquerque (termasuk gelang Raajah Sabandar), menjadikan kargonya salah satu harta terbesar yang pernah dikumpulkan angkatan laut Portugis. Saat berlayar di sepanjang pesisir Pulau Sumatra di Selat Malaka, kapal ini tersambar badai dan karam di beberapa karang. Sebagian besar awak meninggal, meskipun Albuquerque berhasil selamat dengan menggunakan rakit darurat.",
     // S04 is COL-02's ORIGINAL placement (F56 — direct client request); its
@@ -889,7 +889,26 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // "Nama Koleksi" for this entry is "Perahu Bagan Apung" (not the bare
     // "Bagan Apung" dev title) — updated to match.
     title: "Perahu Bagan Apung",
-    filename: "crop_S30_COL-42.jpg",
+    // Photo fix (Master's report, 2026-11-27): `IMG_20260806_114752` —
+    // previously unassigned after being pulled off COL-22 (see that
+    // record's own comment) — is this record's real client reference photo
+    // after all. It's a different, SHARPER shot of the same pedestal this
+    // record's own filing comment already describes (S30, blue pedestal,
+    // bamboo/wood lift-net frame + small cabin box), and it carries its own
+    // on-site placard reading "BAGAN PERAHU" — legible in this photo even
+    // though the earlier note above found that same placard blank/
+    // illegible in the live panorama crop. Direct side-by-side comparison
+    // against `crop_S30_COL-42.jpg` (cabin roofline/door, mast spacing, net
+    // frame position) confirms it's the same physical object, not COL-71's
+    // separate S31 exhibit (that one's own crop is too blurry to carry the
+    // same confirmation, but shows no matching cabin silhouette). Replaces
+    // the auto-crop per the established convention of preferring a real
+    // client photo once one is confirmed. `officialName` added since the
+    // placard's title is legible here; its body paragraph is still too
+    // blurred/out-of-focus to transcribe, so no `officialDescription` —
+    // `description` below (already client-supplied) stays the shown text.
+    filename: "IMG_20260806_114752.jpg.jpeg",
+    officialName: "Bagan Perahu",
     // Description supplied by client (dosen pembimbing) — matched to this
     // record's placement (S30, blue pedestal, near "Danau Laut Tador"
     // poster), an exact visual match to the client's reference photo. Note
