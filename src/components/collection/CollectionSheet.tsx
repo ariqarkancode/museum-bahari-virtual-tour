@@ -104,7 +104,23 @@ export function CollectionSheet({
       aria-label={collection ? getCollectionDisplayTitle(collection) : "Koleksi"}
       tabIndex={-1}
       className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-[var(--radius-sheet)] bg-sheet shadow-[0_-10px_30px_rgba(18,12,4,0.22)] outline-none"
-      style={{ maxHeight: state === "peek" ? "34%" : "91%" }}
+      // Bug fix (friend's report via Master, 2026-11-27): "full"/"transcript"
+      // used `maxHeight` only, so this div had no DEFINITE height — just a
+      // cap on an otherwise auto (content-sized) flex column. CollectionDetail
+      // and Transcript both rely on `h-full` + `flex-1 overflow-y-auto`
+      // internally to turn their body into a scrollable region, but a
+      // percentage height (`h-full`) on a flex child only resolves against a
+      // DEFINITE parent height — an `auto`-height flex container (maxHeight
+      // alone leaves it auto) gives them nothing to resolve against, so
+      // `overflow-y-auto` never had a bounded box to clip/scroll: long
+      // descriptions (e.g. "Seheboeter Oranje Nassau") just grew past the
+      // visible card and got cut off by the viewport, with no scroll.
+      // `height` (not `maxHeight`) for full/transcript gives the column a
+      // real, definite height, so the inner flex-1 region now actually
+      // overflows and scrolls. "peek" is untouched — it's a short preview
+      // card that's meant to shrink-wrap its own content up to a 34% cap,
+      // not sit at a fixed height.
+      style={state === "peek" ? { maxHeight: "34%" } : { height: "91%" }}
     >
       <div
         onPointerDown={handleDragStart}
