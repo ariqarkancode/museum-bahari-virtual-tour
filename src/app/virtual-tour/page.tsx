@@ -16,6 +16,8 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { useAmbience } from "@/hooks/useAmbience";
 import { AudioEntryPrompt } from "@/components/audio/AudioEntryPrompt";
+import { Button } from "@/components/ui/Button";
+import { WelcomeIntro } from "@/components/ui/WelcomeIntro";
 
 const AMBIENCE_URL = "/audio/museum-ambience.mp3";
 
@@ -95,6 +97,24 @@ function VirtualTourPageInner() {
   // Read once alongside the above, for the "open the sheet once loaded"
   // effect further down — same one-shot-at-mount contract.
   const [deepLinkCollectionId] = useState(() => searchParams.get("collection"));
+
+  // Landing-screen gate for QR/deep-link entries (Master's report,
+  // 2026-12-02: entering via a `/c/COL-xx` sticker or a shared
+  // `?collection=` link jumped straight to the scanned ship's scene+card,
+  // skipping the normal "Museum Bahari — Kunjungan Virtual" / "Masuk"
+  // screen every other visitor sees first). Only ever `true` at mount
+  // when a deep-link id is present — a normal `/virtual-tour` visit
+  // (already reached `/`'s own landing screen to get here) renders
+  // exactly as before, no gate shown. Dismissing it never re-navigates
+  // or re-fetches anything: the panorama has already been loading behind
+  // it (see `initialRoomId`/`initialCameraOverride` above, and
+  // `handlePanoramaLoad` below, both unconditional on this flag), so by
+  // the time a visitor taps "Masuk" here the right scene — and, once
+  // loaded, its collection card — is already in place underneath,
+  // exactly like a normal visit's own "Masuk" tap lands mid-room.
+  const [showDeepLinkIntro, setShowDeepLinkIntro] = useState(
+    () => deepLinkCollectionId !== null,
+  );
 
   const [currentRoomId, setCurrentRoomId] = useState(initialRoomId);
   const [selectedCollection, setSelectedCollection] = useState<Collection | null>(
@@ -278,6 +298,21 @@ function VirtualTourPageInner() {
           onDismiss={handleDismissAudioPrompt}
           isRequesting={isRequestingAmbience}
         />
+      )}
+
+      {showDeepLinkIntro && (
+        <div className="absolute inset-0 z-50 bg-parchment">
+          <WelcomeIntro
+            cta={
+              <Button
+                className="w-full"
+                onClick={() => setShowDeepLinkIntro(false)}
+              >
+                Masuk
+              </Button>
+            }
+          />
+        </div>
       )}
     </main>
   );
