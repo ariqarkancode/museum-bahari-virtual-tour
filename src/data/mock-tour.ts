@@ -172,13 +172,27 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // assigned to COL-25 (see that record below — its own title/description
   // clearly describe a blue-and-red boat, not this one; a mismatch already
   // flagged in an earlier dev comment but left unfixed until now).
-  { id: "COL-05", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114836.jpg.jpeg",
-  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.", primarySceneId: "S05" },
+  // Title/description assignment ("10 Kapal Pilihan" doc, 2026-12-02):
+  // the Word doc's "Perahu Kelulus" entry describes a small, agile, oar-
+  // powered war canoe ("kecil, lincah... perahu dayung") — matches this
+  // object's own existing shortDescription ("kecil ramping... dengan
+  // dayung") far better than any other unassigned record, and avoids the
+  // cabin/roof mismatch that disqualified COL-67 for the same text
+  // earlier. This is Zing's judgment call (Master: confirm or flag if a
+  // better-matching ship photo turns up later), applied identically to
+  // the confirmed-same-object COL-05/COL-43/COL-52 trio.
+  { id: "COL-05", title: "Perahu Kelulus", filename: "IMG_20260806_114836.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.", primarySceneId: "S05",
+  description: "Perahu Kelulus merupakan perahu dayung nusantara yang digunakan sebagai bagian armada perang. Bentuknya yang kecil, lincah, dan aerodinamis membuat perahu ini efektif untuk bergerak cepat dan menembus pertahanan musuh." },
   { id: "COL-06", title: "Perahu Kayu Cokelat", filename: "IMG_20260806_114430.jpg.jpeg",
   shortDescription: "Model perahu cadik ganda kayu berwarna cokelat kemerahan.", primarySceneId: "S06" },
   {
     id: "COL-07",
-    title: "Perahu Hijau",
+    // Title fix ("10 Kapal Pilihan" doc, 2026-12-02): title was still the
+    // old visual placeholder "Perahu Hijau" while `description` below was
+    // already the client's official "Perahu Belang" text — the two never
+    // matched. Renamed to the official name so title and description agree.
+    title: "Perahu Belang",
     filename: "IMG_20260806_114455.jpg.jpeg",
     primarySceneId: "S08",
     // Description supplied by client (dosen pembimbing), matched to this
@@ -941,8 +955,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // to match COL-05 word-for-word too, same handling as COL-52 — all
   // three (COL-05/COL-43/COL-52) are now confirmed/treated as the same
   // object across S05/S06/S30 and show an identical result.
-  { id: "COL-43", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114836.jpg.jpeg",
-  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",},
+  // Same "10 Kapal Pilihan" Perahu Kelulus assignment as COL-05 above —
+  // see that record's comment; this is the same physical boat (S30).
+  { id: "COL-43", title: "Perahu Kelulus", filename: "IMG_20260806_114836.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",
+  description: "Perahu Kelulus merupakan perahu dayung nusantara yang digunakan sebagai bagian armada perang. Bentuknya yang kecil, lincah, dan aerodinamis membuat perahu ini efektif untuk bergerak cepat dan menembus pertahanan musuh." },
   // COL-44/45: 2 new S31 objects, same situation as COL-29..43 above.
   // Photo fix (Master's report, 2026-11-25): `filename` was still the
   // shared placeholder (114929). Confirmed the real object via the live
@@ -1038,8 +1055,11 @@ const COLLECTION_RECORDS: ReadonlyArray<{
   // already established COL-52/COL-05 are the same physical boat seen
   // from S06 vs S05, and the photo was already shared; text now matches
   // too so both scenes show an identical result for the same object.
-  { id: "COL-52", title: "Perahu Ramping Cokelat", filename: "IMG_20260806_114836.jpg.jpeg",
-  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",},
+  // Same "10 Kapal Pilihan" Perahu Kelulus assignment as COL-05 above —
+  // see that record's comment; this is the same physical boat (S06).
+  { id: "COL-52", title: "Perahu Kelulus", filename: "IMG_20260806_114836.jpg.jpeg",
+  shortDescription: "Model perahu kecil ramping berwarna cokelat kemerahan dengan dayung.",
+  description: "Perahu Kelulus merupakan perahu dayung nusantara yang digunakan sebagai bagian armada perang. Bentuknya yang kecil, lincah, dan aerodinamis membuat perahu ini efektif untuk bergerak cepat dan menembus pertahanan musuh." },
   {
     id: "COL-53",
     // Reassigned from the placeholder to `IMG_20260806_114420` (see the
@@ -3083,11 +3103,65 @@ function excludeScenesFromNavigation(
   });
 }
 
+/**
+ * "10 Kapal Pilihan" curation (client instruction via Ariq, 2026-12-02):
+ * *"yg di ilangin yg gaada deskripsi / jadi lingkaran atau titik hotspot
+ * yang gada sesuai di word di kapal kapalnya itu hapus"* — only the ships
+ * covered by the client's "Deskripsi Koleksi Miniatur Kapal - 10 Kapal
+ * Pilihan" document should keep a visible/navigable collection hotspot;
+ * every other dot is removed. Kept as a FILTER applied where
+ * `DEV_COLLECTION_PLACEMENTS` is consumed, rather than deleting rows out
+ * of that array directly: the array's 2+ years of row-by-row audit
+ * comments (many covering several collectionIds together, with mixed
+ * keep/remove history) stay intact and readable, and restoring a hotspot
+ * later is a one-line change here instead of re-deriving a deleted row
+ * from history. `COLLECTION_RECORDS` themselves are untouched either way
+ * — same "hotspot removed, record kept" convention used for COL-01/56.
+ *
+ * The 18 ids below are the 10 approved ships, expanded to every
+ * collectionId confirmed (via this session's own cross-scene visual
+ * audit) to be the SAME physical object placed more than once:
+ *   COL-02            Perahu Lis-alis
+ *   COL-03            Miniatur Kapal Flor de la Mar
+ *   COL-05/43/52      Perahu Kelulus (same boat, S05/S30/S06)
+ *   COL-07            Perahu Belang
+ *   COL-09            Seheboeter Oranje Nassau
+ *   COL-16            Perahu Lambo Palari
+ *   COL-18            Kapal Amsterdam
+ *   COL-22            Perahu Jung Jawa "Borobudur Majapahit"
+ *   COL-29/45         Perahu Bagan Apung (same object, two scenes)
+ *   COL-31            Perahu Tradisional Papua
+ *   COL-38/53/63/71   additional confirmed duplicate placements of one of
+ *                      the 10 ships above — see each row's own inline
+ *                      comment for which object/scene it duplicates.
+ * EXCLUDED on purpose despite having a real photo: COL-42 ("Bagan
+ * Perahu") is not one of the 10 Word-doc ships by name, so its hotspot
+ * is pruned here too, strictly following "cuma yang ada di word" — even
+ * though we gave it a correct reference photo in an earlier, unrelated
+ * fix. Master: tell Zing if COL-42 should stay visible as an 11th
+ * hotspot (e.g. if it's really the same "Bagan Apung" object as
+ * COL-29/45 under an older name) and this is a one-line add-back.
+ * Master: this 18-id set is Zing's own re-derivation of the mapping
+ * already walked through with you; if a ship was added, dropped, or a
+ * duplicate was missed, say which one and this list is the only thing
+ * that needs to change.
+ */
+const APPROVED_COLLECTION_IDS = new Set<string>([
+  "COL-02", "COL-03", "COL-05", "COL-07", "COL-09", "COL-16", "COL-18",
+  "COL-22", "COL-29", "COL-31", "COL-38", "COL-43", "COL-45",
+  "COL-52", "COL-53", "COL-63", "COL-71",
+]);
+
+const CURATED_COLLECTION_PLACEMENTS: CollectionPlacement[] =
+  DEV_COLLECTION_PLACEMENTS.filter((placement) =>
+    APPROVED_COLLECTION_IDS.has(placement.collectionId),
+  );
+
 export const rooms: TourRoom[] = excludeScenesFromNavigation(
   applySceneLinkPlacements(
     applyCollectionPlacements(
       buildSequentialRooms(SCENE_ASSET_FILENAMES),
-      DEV_COLLECTION_PLACEMENTS,
+      CURATED_COLLECTION_PLACEMENTS,
     ),
     DEV_SCENE_LINK_PLACEMENTS,
   ),

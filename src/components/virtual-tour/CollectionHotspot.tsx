@@ -13,6 +13,11 @@ type CollectionHotspotProps = {
  * is real (F3): tapping selects the collection and opens the sheet at
  * "peek", via the same React-owns-the-click architecture established for
  * navigation hotspots in F2B/F3A — never Pannellum's native onclick.
+ *
+ * Color (client request, 2026-12-02): changed from brass/gold to blue —
+ * uses the dedicated `--color-hotspot`/`--color-hotspot-line` tokens
+ * (globals.css), NOT `--color-brass`, which is still used app-wide
+ * (audio player, loading spinner, focus rings, etc.) and must stay gold.
  */
 export function CollectionHotspot({
   hotspot,
@@ -26,8 +31,8 @@ export function CollectionHotspot({
       aria-label={title ? `Lihat koleksi ${title}` : "Lihat koleksi"}
       className="relative flex h-11 w-11 items-center justify-center"
     >
-      <span className="absolute h-7 w-7 rounded-full border border-brass-line/70" aria-hidden="true" />
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brass text-ink shadow-[0_0_0_3px_rgba(246,240,225,0.55)]" aria-hidden="true">
+      <span className="absolute h-7 w-7 rounded-full border border-hotspot-line/70" aria-hidden="true" />
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-hotspot text-ink shadow-[0_0_0_3px_rgba(246,240,225,0.55)]" aria-hidden="true">
         <span className="h-1.5 w-1.5 rounded-full bg-ink" />
       </span>
     </button>

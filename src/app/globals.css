@@ -29,6 +29,15 @@
   --color-brass-soft: #e8d6ac;
   --color-brass-line: #c79a50;
 
+  /* collection hotspot dot only (client request, 2026-12-02: "⭕" circle
+     changed from brass/gold to blue). Deliberately a SEPARATE token from
+     --color-brass above, which is still used app-wide (audio player,
+     loading spinner, focus rings, etc. — confirmed via `grep -rln brass
+     src app`) — changing --color-brass itself would have recolored all
+     of those too. */
+  --color-hotspot: #2563a8;
+  --color-hotspot-line: #5b9bd5;
+
   /* structure */
   --color-border: #e3d7bb;
   --color-danger: #8c3a2b;
@@ -53,6 +62,8 @@
   --color-brass: var(--color-brass);
   --color-brass-soft: var(--color-brass-soft);
   --color-brass-line: var(--color-brass-line);
+  --color-hotspot: var(--color-hotspot);
+  --color-hotspot-line: var(--color-hotspot-line);
   --color-border: var(--color-border);
   --color-danger: var(--color-danger);
 
