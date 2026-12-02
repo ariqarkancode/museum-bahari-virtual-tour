@@ -6,6 +6,19 @@ type CollectionImageProps = {
   src: string;
   alt: string;
   className?: string;
+  /**
+   * Bug fix (Ariq's report via Master, 2026-12-02): CollectionDetail's full
+   * banner photo was hardcoded to `object-cover` inside a `flex-col`
+   * parent — flex's default `align-items: stretch` stretches the <img> to
+   * the sheet's full width while `h-26` pins its height, so `object-cover`
+   * then crops whatever doesn't fit that forced box, cutting the ship off
+   * ("gambarnya gak kelihatan penuh" on both web and phone). Small square
+   * thumbnails (CollectionPeek/ZoneCollectionsDrawer, h-12/h-13 w-12/w-13)
+   * still want a crop-to-fill thumbnail, so this is a prop with "cover" as
+   * the default — same look as before everywhere that doesn't opt in —
+   * rather than changing the shared default and risking those thumbnails.
+   */
+  fit?: "cover" | "contain";
 };
 
 /**
@@ -16,7 +29,7 @@ type CollectionImageProps = {
  * and CollectionDetail so neither hardcodes an image URL or duplicates
  * the fallback logic.
  */
-export function CollectionImage({ src, alt, className = "" }: CollectionImageProps) {
+export function CollectionImage({ src, alt, className = "", fit = "cover" }: CollectionImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -51,6 +64,11 @@ export function CollectionImage({ src, alt, className = "" }: CollectionImagePro
 
   return (
     // eslint-disable-next-line @next/next/no-img-element -- collection photos are runtime data (mock today, Supabase Storage later), not build-time static assets next/image expects
-    <img src={src} alt={alt} onError={() => setFailed(true)} className={`object-cover ${className}`} />
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={`${fit === "contain" ? "object-contain" : "object-cover"} ${className}`}
+    />
   );
 }

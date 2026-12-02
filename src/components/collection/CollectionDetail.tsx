@@ -58,10 +58,16 @@ export function CollectionDetail({ collection, onClose }: CollectionDetailProps)
         />
       </div>
 
+      {/* Bug fix (Ariq's report via Master, 2026-12-02): "contain" instead
+          of the component's default "cover" — this is the full photo of
+          the object, so it must show whole (letterboxed on a neutral
+          surface if its aspect ratio doesn't match the box), not cropped
+          to fill a forced h-26 × full-sheet-width box. */}
       <CollectionImage
         src={collection.detailImage}
         alt={title}
-        className="mx-4 h-26 shrink-0 rounded-[var(--radius-media)]"
+        fit="contain"
+        className="mx-4 h-26 shrink-0 rounded-[var(--radius-media)] bg-surface"
       />
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
