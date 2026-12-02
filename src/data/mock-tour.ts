@@ -921,8 +921,20 @@ const COLLECTION_RECORDS: ReadonlyArray<{
     // placard's title is legible here; its body paragraph is still too
     // blurred/out-of-focus to transcribe, so no `officialDescription` —
     // `description` below (already client-supplied) stays the shown text.
+    // SELF-CORRECTION ("10 Kapal Pilihan" curation, 2026-12-02): the
+    // `officialName: "Bagan Perahu"` that used to sit here (the physical
+    // placard's own word order, legible in this photo) was overriding
+    // `title` above in display priority (see getCollectionDisplayTitle)
+    // and showing "Bagan Perahu" instead of the client document's own
+    // name for this entry, "Perahu Bagan Apung" — which made this record
+    // LOOK like it wasn't one of the client's 10 approved ships when
+    // checking against the Word doc, even though `title`/`description`
+    // both already matched ship #9 exactly. Removed so the client-
+    // document title shows again. COL-42 is a DIFFERENT physical "Bagan
+    // Apung" specimen from COL-71 below (see this record's own photo-
+    // comparison note above) — not a duplicate placement of the same
+    // object, both legitimately carry the same client-document name.
     filename: "IMG_20260806_114752.jpg.jpeg",
-    officialName: "Bagan Perahu",
     // Description supplied by client (dosen pembimbing) — matched to this
     // record's placement (S30, blue pedestal, near "Danau Laut Tador"
     // poster), an exact visual match to the client's reference photo. Note
@@ -3118,37 +3130,46 @@ function excludeScenesFromNavigation(
  * from history. `COLLECTION_RECORDS` themselves are untouched either way
  * — same "hotspot removed, record kept" convention used for COL-01/56.
  *
- * The 18 ids below are the 10 approved ships, expanded to every
- * collectionId confirmed (via this session's own cross-scene visual
- * audit) to be the SAME physical object placed more than once:
- *   COL-02            Perahu Lis-alis
- *   COL-03            Miniatur Kapal Flor de la Mar
- *   COL-05/43/52      Perahu Kelulus (same boat, S05/S30/S06)
+ * CORRECTION (2026-12-02, same day): the first version of this comment
+ * mislabeled several ids by guessing instead of reading each record's
+ * actual `title` — e.g. it called COL-31 "Perahu Tradisional Papua" (its
+ * real title is "Seheboeter Oranje Nassau") and claimed COL-29/COL-45
+ * were the "Perahu Bagan Apung" duplicate pair (they're actually "Perahu
+ * Lis-alis" and "Miniatur Kapal Flor de la Mar"). It also EXCLUDED
+ * COL-42 on the belief its name didn't match any of the 10 ships — that
+ * was based on its `officialName: "Bagan Perahu"` override, which was
+ * itself wrong (see COL-42's own record for the fix): its real `title`,
+ * "Perahu Bagan Apung", matches ship #9 exactly and was never the
+ * problem. The table below was re-checked against each record's actual
+ * `title` field directly (`node -e` dump of all 18 ids), not reasoned
+ * from memory — this is now the verified mapping:
+ *   COL-02/45         Miniatur Kapal Flor de la Mar
+ *   COL-03/53         Perahu Papua
+ *   COL-05/43/52      Perahu Kelulus
  *   COL-07            Perahu Belang
- *   COL-09            Seheboeter Oranje Nassau
- *   COL-16            Perahu Lambo Palari
- *   COL-18            Kapal Amsterdam
+ *   COL-09/38         Kapal Amsterdam (two DIFFERENT physical ships that
+ *                      Master explicitly instructed carry the same
+ *                      client text — see COL-09's own comment)
+ *   COL-16/31/63      Seheboeter Oranje Nassau (COL-31 confirmed as its
+ *                      own real match; COL-16/63 share it on Master's
+ *                      explicit instruction — see their own comments)
+ *   COL-18            Perahu Lambo Palari
  *   COL-22            Perahu Jung Jawa "Borobudur Majapahit"
- *   COL-29/45         Perahu Bagan Apung (same object, two scenes)
- *   COL-31            Perahu Tradisional Papua
- *   COL-38/53/63/71   additional confirmed duplicate placements of one of
- *                      the 10 ships above — see each row's own inline
- *                      comment for which object/scene it duplicates.
- * EXCLUDED on purpose despite having a real photo: COL-42 ("Bagan
- * Perahu") is not one of the 10 Word-doc ships by name, so its hotspot
- * is pruned here too, strictly following "cuma yang ada di word" — even
- * though we gave it a correct reference photo in an earlier, unrelated
- * fix. Master: tell Zing if COL-42 should stay visible as an 11th
- * hotspot (e.g. if it's really the same "Bagan Apung" object as
- * COL-29/45 under an older name) and this is a one-line add-back.
- * Master: this 18-id set is Zing's own re-derivation of the mapping
- * already walked through with you; if a ship was added, dropped, or a
- * duplicate was missed, say which one and this list is the only thing
- * that needs to change.
+ *   COL-29            Perahu Lis-alis
+ *   COL-42/71         Perahu Bagan Apung (two DIFFERENT physical
+ *                      specimens — see COL-42's own comment for the
+ *                      photo-comparison that ruled out them being the
+ *                      same object)
+ * 18 ids total, all 10 Word-doc ships covered.
+ * Master: this is Zing's own re-derivation of the mapping already walked
+ * through with you, now double-checked against the actual data instead
+ * of asserted from memory; if a ship was added, dropped, or a duplicate
+ * was missed, say which one and this list is the only thing that needs
+ * to change.
  */
 const APPROVED_COLLECTION_IDS = new Set<string>([
   "COL-02", "COL-03", "COL-05", "COL-07", "COL-09", "COL-16", "COL-18",
-  "COL-22", "COL-29", "COL-31", "COL-38", "COL-43", "COL-45",
+  "COL-22", "COL-29", "COL-31", "COL-38", "COL-42", "COL-43", "COL-45",
   "COL-52", "COL-53", "COL-63", "COL-71",
 ]);
 
