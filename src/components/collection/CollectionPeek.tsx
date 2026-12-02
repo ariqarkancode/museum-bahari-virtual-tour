@@ -57,7 +57,9 @@ export function CollectionPeek({ collection, onExpand, onClose }: CollectionPeek
             className="h-13 w-13 shrink-0 rounded-[var(--radius-media)]"
           />
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-base text-ink">{title}</span>
+            {/* Font fix (Master's report, 2026-12-02) — same change as
+                CollectionDetail's title, see its own comment. */}
+            <span className="block font-body text-base font-semibold text-ink">{title}</span>
             {collection.shortDescription && (
               <span className="mt-1 block truncate text-xs text-ink-muted">
                 {collection.shortDescription}

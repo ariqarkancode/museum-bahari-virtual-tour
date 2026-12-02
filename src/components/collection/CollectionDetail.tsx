@@ -88,7 +88,14 @@ export function CollectionDetail({ collection, onClose }: CollectionDetailProps)
       />
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
-        <h2 className="font-display text-xl text-ink">{title}</h2>
+        {/* Font fix (Master's report, 2026-12-02): "font-display" (Fraunces,
+            the same ornate serif used for the landing page's "MUSEUM
+            BAHARI" branding) looked out of place as a ship title read
+            inline with plain body text — changed to "font-body" (Inter).
+            Scoped to just this h2 (and CollectionPeek's matching title
+            below), not the shared --font-display CSS variable, so the
+            landing page's own branding is untouched. */}
+        <h2 className="font-body text-xl font-semibold text-ink">{title}</h2>
         {description ? (
           <p className="mt-2 text-sm leading-relaxed text-ink">{description}</p>
         ) : (
