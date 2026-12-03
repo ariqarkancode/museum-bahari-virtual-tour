@@ -58,42 +58,31 @@ export function CollectionDetail({ collection, onClose }: CollectionDetailProps)
         />
       </div>
 
-      {/* Box-fit fix (Master's report, 2026-12-02, round 2): any FIXED
-          box height here — the old `h-26`, or the `h-80` tried right
-          before this — still leaves empty bars around the photo whenever
-          its real aspect ratio doesn't match that box: tall for a
-          portrait client photo (box wider than the photo), or wide for
-          this project's older ~3.9:1 dev auto-crops (box taller than the
-          strip). Master's ask was explicit: no white space at all, the
-          ship always shown completely filling its frame — which a fixed
-          box genuinely cannot do for photos of different shapes.
-          Fix: no forced height at all. `h-auto` lets the <img> use its
-          OWN intrinsic aspect ratio at the width this flex column already
-          stretches it to (same mechanism that caused the original crop
-          bug), so a portrait photo renders tall-and-narrow and an old
-          wide crop renders short-and-wide — either way, zero letterboxing,
-          every pixel of the box is the photo. `max-h-[50vh]` is only a
-          safety cap for a very wide viewport (desktop) where a portrait
-          photo's natural height would otherwise get absurd; CSS's own
-          replaced-element sizing (width:auto-via-flex-stretch + height:
-          auto + max-height) recomputes width down too when that cap
-          binds, preserving the aspect ratio with no cropping — `fit`
-          ("contain") is kept only as a defensive fallback for that rare
-          capped case, not what normally does the work here.
-
-          Full-bleed fix (Master's report, 2026-12-03): dropped the old
-          `mx-4` side margin and the corner rounding — Master wants the
-          photo flush edge-to-edge with the screen, not inset inside the
-          sheet. `shrink-0` stays: this block still sits OUTSIDE the
-          scrollable text region below (its own `overflow-y-auto` div),
-          in normal document flow, so it can never become sticky/fixed
-          and cover the text while scrolling — it simply stays above it,
-          like any other block. */}
+      {/* Box-fit fix (Master's report, 2026-12-02/03, three rounds):
+          round 1 forced a box height (`h-26`, then `h-80`) — leaves empty
+          bars whenever the photo's real aspect ratio doesn't match that
+          box. Round 2 kept `h-auto` (own aspect ratio, correct) but added
+          `max-h-[50vh]` as a desktop safety cap — round 3's own live
+          check (2026-12-03) found THAT cap is what was still leaving
+          Master's reported side white space: once a photo's full-width
+          height exceeds 50vh, the img's own replaced-element sizing
+          clamps height to the cap and recomputes WIDTH back down to keep
+          the aspect ratio — exactly the gap Master kept seeing, just
+          moved from vertical to horizontal. Master's requirement has
+          been the same every round and takes priority over any height
+          concern he's never raised: full width, zero white space, period.
+          Fix: no cap at all. `w-full h-auto` — width is always 100%,
+          height is always whatever that implies, no clamp to fight it.
+          `shrink-0` stays: this block sits OUTSIDE the scrollable text
+          region below (its own `overflow-y-auto` div), in normal
+          document flow, so it can never become sticky/fixed and cover
+          the text while scrolling — a tall photo just pushes the text
+          start down, never over it. */}
       <CollectionImage
         src={collection.detailImage}
         alt={title}
         fit="contain"
-        className="w-full h-auto max-h-[50vh] shrink-0"
+        className="w-full h-auto shrink-0"
       />
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
