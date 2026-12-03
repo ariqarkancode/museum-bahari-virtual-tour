@@ -6,7 +6,6 @@ import type { Collection, CollectionSheetState, Hotspot } from "@/types/virtual-
 import {
   collections,
   getCollectionById,
-  getCollectionPlacement,
   rooms,
 } from "@/data/mock-tour";
 import { PanoramaViewer } from "@/components/virtual-tour/PanoramaViewer";
@@ -22,39 +21,28 @@ const AMBIENCE_URL = "/audio/museum-ambience.mp3";
 
 /**
  * QR/deep-link proof-of-concept (`/c/[collectionId]` redirects here as
- * `?collection=COL-14`). Resolved ONCE, synchronously, from whatever the
- * URL's `collection` param is on this page's very first render — see
- * `VirtualTourPage`'s own `useState(() => ...)` call sites below for why
- * that has to be a lazy initializer, same pattern `currentRoomId` already
- * uses for `rooms[0].id`. `primarySceneId` — or, for a non-canonical
- * collection with no `primarySceneId`, `deepLinkSceneId` (see that field's
- * own doc comment on `Collection`) — is the only thing the URL ever points
- * at; the actual camera numbers still come from `getCollectionPlacement`,
- * i.e. straight out of `DEV_COLLECTION_PLACEMENTS` — the QR flow never
- * carries yaw/pitch of its own. Returns the tour's normal `rooms[0].id`
- * (and no camera override) for every case that isn't a fully-resolved,
- * placed deep link: no `?collection=` param, an unknown id, or a known id
- * with neither `primarySceneId` nor `deepLinkSceneId`/no matching
- * placement yet — normal `/virtual-tour` behavior must stay byte-identical
- * to before this feature existed.
+ * `?collection=COL-14`). This USED to resolve `primarySceneId`/
+ * `deepLinkSceneId` -> `getCollectionPlacement` into a starting room +
+ * camera angle, teleporting the visitor straight to the scanned ship's
+ * own scene. Master's explicit call (2026-12-03, confirmed via
+ * AskUserQuestion after his report of a deep link landing on "scene
+ * COL-5" instead of the tour's own starting room): every entry, deep
+ * link or not, starts at the SAME place — the tour's normal `rooms[0]`
+ * entrance — and the visitor navigates from there like any other
+ * visitor. The scanned ship's card still opens automatically once the
+ * panorama loads (see `handlePanoramaLoad` below, unchanged) — only the
+ * camera/scene jump is gone; `deepLinkCollectionId` and the "Masuk"
+ * landing gate (`showDeepLinkIntro`) are untouched and still work off
+ * the same URL param. `getCollectionPlacement`/`primarySceneId`/
+ * `deepLinkSceneId` stay as dead-but-intact data plumbing — resurrecting
+ * the camera jump later, if ever wanted again, is a one-line revert of
+ * this function's body, not a new feature.
  */
-function resolveDeepLinkEntry(collectionId: string | null): {
+function resolveDeepLinkEntry(): {
   initialRoomId: string;
   initialCameraOverride?: { pitch: number; yaw: number };
 } {
-  if (!collectionId) return { initialRoomId: rooms[0].id };
-
-  const collection = getCollectionById(collectionId);
-  // primarySceneId (canonical QR entry) takes priority; deepLinkSceneId is
-  // only a fallback for collections not (yet) in the canonical set — see
-  // both fields' own doc comments on `Collection`.
-  const targetSceneId = collection?.primarySceneId ?? collection?.deepLinkSceneId;
-  if (!targetSceneId) return { initialRoomId: rooms[0].id };
-
-  const placement = getCollectionPlacement(targetSceneId, collectionId);
-  if (!placement) return { initialRoomId: rooms[0].id };
-
-  return { initialRoomId: targetSceneId, initialCameraOverride: placement };
+  return { initialRoomId: rooms[0].id };
 }
 
 /**
@@ -90,9 +78,7 @@ function VirtualTourPageInner() {
   // a lazy `useState` initializer, not a `useMemo`/plain read, is what
   // "compute once" has to mean here (mirrors how `currentRoomId` below
   // already seeds itself from `rooms[0].id` once and never re-derives).
-  const [{ initialRoomId, initialCameraOverride }] = useState(() =>
-    resolveDeepLinkEntry(searchParams.get("collection")),
-  );
+  const [{ initialRoomId, initialCameraOverride }] = useState(() => resolveDeepLinkEntry());
   // Read once alongside the above, for the "open the sheet once loaded"
   // effect further down — same one-shot-at-mount contract.
   const [deepLinkCollectionId] = useState(() => searchParams.get("collection"));
