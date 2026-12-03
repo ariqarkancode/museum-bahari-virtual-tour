@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useRef, useState } from "react";
+import { Suspense, useCallback, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Collection, CollectionSheetState, Hotspot } from "@/types/virtual-tour";
 import {
@@ -142,21 +142,6 @@ function VirtualTourPageInner() {
     [openCollection],
   );
 
-  // QR/deep-link: opens the SAME CollectionSheet the physical hotspot/zone
-  // drawer already open (via the same `openCollection`, no separate sheet
-  // logic) — but only once the panorama has actually finished its first
-  // load (`PanoramaViewer`'s own `onLoad`, which itself only ever fires
-  // once), so the sheet doesn't appear before the scene is visible. A
-  // `useRef` guard (not just relying on `onLoad` firing once) makes this
-  // resilient even if a future change ever calls `onLoad` more than once.
-  const hasOpenedDeepLinkCollection = useRef(false);
-  const handlePanoramaLoad = useCallback(() => {
-    if (!deepLinkCollectionId) return;
-    if (hasOpenedDeepLinkCollection.current) return;
-    hasOpenedDeepLinkCollection.current = true;
-    openCollection(deepLinkCollectionId);
-  }, [deepLinkCollectionId, openCollection]);
-
   if (isLoading) {
     return (
       <main className="flex min-h-dvh flex-1">
@@ -212,7 +197,6 @@ function VirtualTourPageInner() {
         initialCameraOverride={initialCameraOverride}
         onRoomChange={handleRoomChange}
         onHotspotActivate={handleHotspotActivate}
-        onLoad={handlePanoramaLoad}
         suspendInteraction={sheetState !== "closed"}
       />
 
