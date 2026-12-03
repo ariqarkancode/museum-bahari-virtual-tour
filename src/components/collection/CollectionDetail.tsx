@@ -79,12 +79,21 @@ export function CollectionDetail({ collection, onClose }: CollectionDetailProps)
           auto + max-height) recomputes width down too when that cap
           binds, preserving the aspect ratio with no cropping — `fit`
           ("contain") is kept only as a defensive fallback for that rare
-          capped case, not what normally does the work here. */}
+          capped case, not what normally does the work here.
+
+          Full-bleed fix (Master's report, 2026-12-03): dropped the old
+          `mx-4` side margin and the corner rounding — Master wants the
+          photo flush edge-to-edge with the screen, not inset inside the
+          sheet. `shrink-0` stays: this block still sits OUTSIDE the
+          scrollable text region below (its own `overflow-y-auto` div),
+          in normal document flow, so it can never become sticky/fixed
+          and cover the text while scrolling — it simply stays above it,
+          like any other block. */}
       <CollectionImage
         src={collection.detailImage}
         alt={title}
         fit="contain"
-        className="mx-4 h-auto max-h-[50vh] shrink-0 rounded-[var(--radius-media)]"
+        className="w-full h-auto max-h-[50vh] shrink-0"
       />
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
