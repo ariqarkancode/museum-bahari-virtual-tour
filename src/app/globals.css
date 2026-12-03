@@ -29,6 +29,15 @@
   --color-brass-soft: #e8d6ac;
   --color-brass-line: #c79a50;
 
+  /* collection hotspot dot only (client request, 2026-12-02: "⭕" circle
+     changed from brass/gold to blue). Deliberately a SEPARATE token from
+     --color-brass above, which is still used app-wide (audio player,
+     loading spinner, focus rings, etc. — confirmed via `grep -rln brass
+     src app`) — changing --color-brass itself would have recolored all
+     of those too. */
+  --color-hotspot: #2563a8;
+  --color-hotspot-line: #5b9bd5;
+
   /* structure */
   --color-border: #e3d7bb;
   --color-danger: #8c3a2b;
@@ -53,6 +62,8 @@
   --color-brass: var(--color-brass);
   --color-brass-soft: var(--color-brass-soft);
   --color-brass-line: var(--color-brass-line);
+  --color-hotspot: var(--color-hotspot);
+  --color-hotspot-line: var(--color-hotspot-line);
   --color-border: var(--color-border);
   --color-danger: var(--color-danger);
 
@@ -81,6 +92,28 @@ body {
  * for F2A — see the F2A report for why, and revisit in F7 (polish).
  */
 .pnlm-container .pnlm-orientation-button {
+  display: none !important;
+}
+
+/*
+ * F11: Pannellum's OWN built-in "Loading..." box (spinner + progress bar,
+ * `.pnlm-load-box` — see node_modules/pannellum/src/js/pannellum.js's
+ * `load()`) is set to `display: inline` unconditionally at the START of
+ * EVERY `loadScene()` call, not just the tour's first load — i.e. on every
+ * Next/Previous hop, completely independent of this app's own React
+ * loading state (`isLoading`/`isTransitioning` in usePanorama.tsx). That
+ * was the actual source of the "Loading... [progress bar]" box the UX
+ * brief asked to remove: our own custom overlays (`LoadingState`, the
+ * small slow-transition badge in PanoramaViewer.tsx) were never the
+ * problem — Pannellum's native one, which nothing in this codebase had
+ * ever hidden, was rendering on top of/alongside them. Hidden the same
+ * light-touch, CSS-only way as the orientation button above: this does
+ * NOT touch `sceneFadeDuration` (still 0, still disabled — see
+ * lib/pannellum.ts's module doc comment for why re-enabling it is unsafe)
+ * or any scene-loading JS logic; `load()`/`init()` still run and load the
+ * image exactly as before, this only stops the box from ever painting.
+ */
+.pnlm-container .pnlm-load-box {
   display: none !important;
 }
 

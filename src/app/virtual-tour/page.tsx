@@ -1,14 +1,61 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useCallback, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { Collection, CollectionSheetState, Hotspot } from "@/types/virtual-tour";
-import { collections, getCollectionById, rooms } from "@/data/mock-tour";
+import {
+  collections,
+  getCollectionById,
+  getCollectionPlacement,
+  rooms,
+} from "@/data/mock-tour";
 import { PanoramaViewer } from "@/components/virtual-tour/PanoramaViewer";
 import { RoomControls } from "@/components/virtual-tour/RoomControls";
 import { CollectionSheet } from "@/components/collection/CollectionSheet";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { useAmbience } from "@/hooks/useAmbience";
+import { Button } from "@/components/ui/Button";
+import { WelcomeIntro } from "@/components/ui/WelcomeIntro";
+
+const AMBIENCE_URL = "/audio/museum-ambience.mp3";
+
+/**
+ * QR/deep-link proof-of-concept (`/c/[collectionId]` redirects here as
+ * `?collection=COL-14`). Resolved ONCE, synchronously, from whatever the
+ * URL's `collection` param is on this page's very first render — see
+ * `VirtualTourPage`'s own `useState(() => ...)` call sites below for why
+ * that has to be a lazy initializer, same pattern `currentRoomId` already
+ * uses for `rooms[0].id`. `primarySceneId` — or, for a non-canonical
+ * collection with no `primarySceneId`, `deepLinkSceneId` (see that field's
+ * own doc comment on `Collection`) — is the only thing the URL ever points
+ * at; the actual camera numbers still come from `getCollectionPlacement`,
+ * i.e. straight out of `DEV_COLLECTION_PLACEMENTS` — the QR flow never
+ * carries yaw/pitch of its own. Returns the tour's normal `rooms[0].id`
+ * (and no camera override) for every case that isn't a fully-resolved,
+ * placed deep link: no `?collection=` param, an unknown id, or a known id
+ * with neither `primarySceneId` nor `deepLinkSceneId`/no matching
+ * placement yet — normal `/virtual-tour` behavior must stay byte-identical
+ * to before this feature existed.
+ */
+function resolveDeepLinkEntry(collectionId: string | null): {
+  initialRoomId: string;
+  initialCameraOverride?: { pitch: number; yaw: number };
+} {
+  if (!collectionId) return { initialRoomId: rooms[0].id };
+
+  const collection = getCollectionById(collectionId);
+  // primarySceneId (canonical QR entry) takes priority; deepLinkSceneId is
+  // only a fallback for collections not (yet) in the canonical set — see
+  // both fields' own doc comments on `Collection`.
+  const targetSceneId = collection?.primarySceneId ?? collection?.deepLinkSceneId;
+  if (!targetSceneId) return { initialRoomId: rooms[0].id };
+
+  const placement = getCollectionPlacement(targetSceneId, collectionId);
+  if (!placement) return { initialRoomId: rooms[0].id };
+
+  return { initialRoomId: targetSceneId, initialCameraOverride: placement };
+}
 
 /**
  * F1 wired the full data path —
@@ -34,15 +81,52 @@ import { ErrorState } from "@/components/ui/ErrorState";
  * so background hotspots can't be focused/dragged into confusing states
  * underneath an open dialog.
  */
-export default function VirtualTourPage() {
+function VirtualTourPageInner() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [currentRoomId, setCurrentRoomId] = useState(rooms[0].id);
+  // QR/deep-link (client request): resolved once, from the URL as it was
+  // on first render — see `resolveDeepLinkEntry`'s own doc comment for why
+  // a lazy `useState` initializer, not a `useMemo`/plain read, is what
+  // "compute once" has to mean here (mirrors how `currentRoomId` below
+  // already seeds itself from `rooms[0].id` once and never re-derives).
+  const [{ initialRoomId, initialCameraOverride }] = useState(() =>
+    resolveDeepLinkEntry(searchParams.get("collection")),
+  );
+  // Read once alongside the above, for the "open the sheet once loaded"
+  // effect further down — same one-shot-at-mount contract.
+  const [deepLinkCollectionId] = useState(() => searchParams.get("collection"));
+
+  // Landing-screen gate for QR/deep-link entries (Master's report,
+  // 2026-12-02: entering via a `/c/COL-xx` sticker or a shared
+  // `?collection=` link jumped straight to the scanned ship's scene+card,
+  // skipping the normal "Museum Bahari — Kunjungan Virtual" / "Masuk"
+  // screen every other visitor sees first). Only ever `true` at mount
+  // when a deep-link id is present — a normal `/virtual-tour` visit
+  // (already reached `/`'s own landing screen to get here) renders
+  // exactly as before, no gate shown. Dismissing it never re-navigates
+  // or re-fetches anything: the panorama has already been loading behind
+  // it (see `initialRoomId`/`initialCameraOverride` above, and
+  // `handlePanoramaLoad` below, both unconditional on this flag), so by
+  // the time a visitor taps "Masuk" here the right scene — and, once
+  // loaded, its collection card — is already in place underneath,
+  // exactly like a normal visit's own "Masuk" tap lands mid-room.
+  const [showDeepLinkIntro, setShowDeepLinkIntro] = useState(
+    () => deepLinkCollectionId !== null,
+  );
+
+  const [currentRoomId, setCurrentRoomId] = useState(initialRoomId);
   const [selectedCollection, setSelectedCollection] = useState<Collection | null>(
     null,
   );
   const [sheetState, setSheetState] = useState<CollectionSheetState>("closed");
-  const [isAmbienceOn, setIsAmbienceOn] = useState(true);
+  // Background ambience (client request): one looping element for the
+  // whole tour session, owned by this hook — see its own doc comment for
+  // why it lives here (page level, not per-room) and never restarts on
+  // scene navigation. `isAmbienceOn`/`onToggleAmbience` below now mirror
+  // the element's REAL play state (never an assumed/optimistic flag), so
+  // RoomControls' existing speaker button needs no changes of its own.
+  const { isPlaying: isAmbienceOn, toggle: toggleAmbience, play: playAmbience } = useAmbience(AMBIENCE_URL);
   const [isLoading] = useState(false);
   const [error] = useState<string | null>(null);
 
@@ -50,16 +134,42 @@ export default function VirtualTourPage() {
     setCurrentRoomId(roomId);
   }, []);
 
-  const handleHotspotActivate = useCallback((hotspot: Hotspot) => {
-    if (hotspot.type !== "collection") return;
-    // Always opens the sheet, even if the lookup misses — a hotspot with
-    // a dangling `collectionId` must not just silently do nothing on tap.
+  // Shared by the physical orange hotspot path (below) and the
+  // zone-persistent drawer (see ZoneCollectionsDrawer's onSelect) — a
+  // collection opens the exact same sheet regardless of which of the two
+  // ever-coexisting entry points it came from.
+  const openCollection = useCallback((collectionId: string) => {
+    // Always opens the sheet, even if the lookup misses — an entry point
+    // with a dangling `collectionId` must not just silently do nothing.
     // CollectionSheet renders a "Koleksi tidak ditemukan." panel when
     // `collection` is null but the sheet isn't closed (see its guard).
-    const collection = getCollectionById(hotspot.collectionId) ?? null;
+    const collection = getCollectionById(collectionId) ?? null;
     setSelectedCollection(collection);
     setSheetState("peek");
   }, []);
+
+  const handleHotspotActivate = useCallback(
+    (hotspot: Hotspot) => {
+      if (hotspot.type !== "collection") return;
+      openCollection(hotspot.collectionId);
+    },
+    [openCollection],
+  );
+
+  // QR/deep-link: opens the SAME CollectionSheet the physical hotspot/zone
+  // drawer already open (via the same `openCollection`, no separate sheet
+  // logic) — but only once the panorama has actually finished its first
+  // load (`PanoramaViewer`'s own `onLoad`, which itself only ever fires
+  // once), so the sheet doesn't appear before the scene is visible. A
+  // `useRef` guard (not just relying on `onLoad` firing once) makes this
+  // resilient even if a future change ever calls `onLoad` more than once.
+  const hasOpenedDeepLinkCollection = useRef(false);
+  const handlePanoramaLoad = useCallback(() => {
+    if (!deepLinkCollectionId) return;
+    if (hasOpenedDeepLinkCollection.current) return;
+    hasOpenedDeepLinkCollection.current = true;
+    openCollection(deepLinkCollectionId);
+  }, [deepLinkCollectionId, openCollection]);
 
   if (isLoading) {
     return (
@@ -106,16 +216,23 @@ export default function VirtualTourPage() {
         // navigation-driven state back in here would re-trigger the tour
         // viewer's init effect (see usePanorama.tsx) on every hotspot tap,
         // destroying and recreating the whole viewer exactly like F2A did
-        // — the thing F2B's multi-scene tour exists to avoid.
-        initialRoomId={rooms[0].id}
+        // — the thing F2B's multi-scene tour exists to avoid. Normally
+        // `rooms[0].id`; a resolved QR/deep-link (see `resolveDeepLinkEntry`
+        // above) is the only thing that ever makes this anything else.
+        initialRoomId={initialRoomId}
+        // QR/deep-link only — `undefined` for every normal `/virtual-tour`
+        // visit, in which case `PanoramaViewer`/`usePanorama` behave exactly
+        // as before this feature existed.
+        initialCameraOverride={initialCameraOverride}
         onRoomChange={handleRoomChange}
         onHotspotActivate={handleHotspotActivate}
+        onLoad={handlePanoramaLoad}
         suspendInteraction={sheetState !== "closed"}
       />
 
       <RoomControls
         onExit={() => router.push("/")}
-        onToggleAmbience={() => setIsAmbienceOn((on) => !on)}
+        onToggleAmbience={toggleAmbience}
         isAmbienceOn={isAmbienceOn}
       />
 
@@ -127,6 +244,47 @@ export default function VirtualTourPage() {
         onOpenTranscript={() => setSheetState("transcript")}
         onCollapseTranscript={() => setSheetState("full")}
       />
+
+      {showDeepLinkIntro && (
+        <div className="absolute inset-0 z-50 bg-parchment">
+          <WelcomeIntro
+            cta={
+              <Button
+                className="w-full"
+                onClick={() => {
+                  setShowDeepLinkIntro(false);
+                  void playAmbience();
+                }}
+              >
+                Masuk
+              </Button>
+            }
+          />
+        </div>
+      )}
     </main>
+  );
+}
+
+/**
+ * `VirtualTourPageInner` calls `useSearchParams()` (for the QR/deep-link
+ * `?collection=` param), which Next.js requires a `<Suspense>` boundary
+ * around in a Client Component page — otherwise a production build fails
+ * with "Missing Suspense boundary with useSearchParams". The fallback is
+ * the same `LoadingState` the page already showed for its own (currently
+ * always-false) `isLoading` branch, so a visitor never sees a different
+ * loading affordance depending on which one happens to apply.
+ */
+export default function VirtualTourPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-dvh flex-1">
+          <LoadingState />
+        </main>
+      }
+    >
+      <VirtualTourPageInner />
+    </Suspense>
   );
 }
